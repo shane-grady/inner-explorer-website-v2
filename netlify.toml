@@ -607,6 +607,20 @@
   status = 301
   force = true
 
+# The 21-day quest landing page (legacy /21dayquest.html). The host rule sends the bare
+# domain straight to www in one hop instead of apex → www → /pricing/.
+[[redirects]]
+  from = "https://innerexplorer.com/21dayquest.html"
+  to = "https://www.innerexplorer.com/pricing/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/21dayquest.html"
+  to = "/pricing/"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/research.html"
   to = "/research/"
