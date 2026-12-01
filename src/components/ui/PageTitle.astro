@@ -4,12 +4,16 @@
 // `layout="split"`: the title left and the lead and buttons right, bottom-aligned from lg
 // (Case Studies: two halves; Newsroom, `splitLead="narrow"`: the title in 7 of 12 columns, the
 // lead in 4 from the 9th); stacked 24px apart below (20 for the Newsroom).
+// `heading` (Pricing): a short H1 in the eyebrow's place and style; the display title then
+// renders as a <p> subheadline with the same look, so the page still has one H1.
 import { emphasize } from '../../lib/emphasize';
 
 interface Props {
   /** The H1. `*words*` are set in brand-emphasis; a "\n" breaks the line where the board does. */
   title: string;
   eyebrow?: string;
+  /** A short H1 set in the eyebrow's place and style (replaces `eyebrow`); `title` becomes a <p>. */
+  heading?: string;
   lead?: string;
   /** `wide`: the 640 lead Pricing draws; otherwise the 520 measure. */
   leadWidth?: 'measure' | 'wide';
@@ -25,6 +29,7 @@ interface Props {
 const {
   title,
   eyebrow,
+  heading,
   lead,
   leadWidth = 'measure',
   breakFrom,
@@ -36,6 +41,9 @@ const {
 const split = layout === 'split';
 const narrow = split && splitLead === 'narrow';
 const LEAD_WIDTH = { measure: 'max-w-measure', wide: 'max-w-measure-wide' } as const;
+const Label = heading ? 'h1' : 'p';
+const label = heading ?? eyebrow;
+const Title = heading ? 'p' : 'h1';
 ---
 
 <div
@@ -50,21 +58,21 @@ const LEAD_WIDTH = { measure: 'max-w-measure', wide: 'max-w-measure-wide' } as c
 >
   <div class:list={[split ? 'flex flex-col items-start' : 'contents', narrow && 'lg:col-span-7']}>
     {
-      eyebrow && (
-        <p
+      label && (
+        <Label
           class:list={[
             'm-0 type-eyebrow text-foreground',
             split && !narrow ? 'mb-6' : 'mb-5 md:mb-6',
           ]}
         >
-          {eyebrow}
-        </p>
+          {label}
+        </Label>
       )
     }
     <div
       class:list={['flex-col gap-2', barWidth === 'article' ? 'flex self-stretch' : 'inline-flex']}
     >
-      <h1
+      <Title
         class="m-0 type-page-title text-foreground"
         set:html={emphasize(title, undefined, breakFrom ? 'hidden md:inline' : '')}
       />
