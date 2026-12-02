@@ -342,7 +342,7 @@ const schemas = [
 
         <div class="min-w-0 grow lg:max-w-measure-article">
           {
-            d.takeaways && (
+            (d.takeaways || d.takeawaysLead) && (
               <section
                 class="ie-card ie-card-tint flex flex-col gap-4 p-5 md:p-6"
                 aria-labelledby="takeaways-title"
@@ -353,7 +353,7 @@ const schemas = [
                 {d.takeawaysLead && (
                   <p class="m-0 type-body text-foreground-body">{d.takeawaysLead}</p>
                 )}
-                <Checklist items={d.takeaways} />
+                {d.takeaways && <Checklist items={d.takeaways} />}
               </section>
             )
           }
