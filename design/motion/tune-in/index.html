@@ -1,0 +1,3590 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Inner Explorer · Tune In: from the classroom to home</title>
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 400;
+        src: url(fonts/Inter-400.woff2) format('woff2');
+      }
+      @font-face {
+        font-family: Inter;
+        font-weight: 500;
+        src: url(fonts/Inter-500.woff2) format('woff2');
+      }
+      @font-face {
+        font-family: Inter;
+        font-weight: 700;
+        src: url(fonts/Inter-700.woff2) format('woff2');
+      }
+      @font-face {
+        font-family: Caslon;
+        font-weight: 500;
+        src: url(fonts/LibreCaslonCondensed-500.woff2) format('woff2');
+      }
+      @font-face {
+        font-family: Caslon;
+        font-weight: 500;
+        font-style: italic;
+        src: url(fonts/LibreCaslonCondensed-500-Italic.woff2) format('woff2');
+      }
+      :root {
+        --g900: #152f2f;
+        --g800: #1e473c;
+        --g700: #006e51;
+        --g500: #00874d;
+        --g400: #02a451;
+        --g300: #44bb4a;
+        --g100: #bffaa2;
+        --g50: #e6f2ec;
+        --charcoal: #282b2f;
+        --dslate: #31373e;
+        --slate: #424850;
+        --storm: #59606a;
+        --wgray: #cccbc4;
+        --lwarm: #dfddd6;
+        --offw: #f0efeb;
+        --nearw: #f7f7f5;
+        --cyan600: #057692;
+        --orange500: #fa7739;
+        --coral600: #c7311a;
+        --app: #0a7f4f;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #e9e8e3;
+      }
+      body {
+        font-family: Inter, system-ui, sans-serif;
+        color: var(--charcoal);
+        -webkit-font-smoothing: antialiased;
+      }
+      #stage {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--offw);
+        transform-origin: 0 0;
+      }
+      .abs {
+        position: absolute;
+      }
+      .serif {
+        font-family: Caslon, Georgia, serif;
+        font-weight: 500;
+      }
+      em {
+        font-style: italic;
+        color: var(--g700);
+      }
+      img {
+        display: block;
+      }
+
+      /* ---------- ground ---------- */
+      #ground {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            1200px 700px at 30% 85%,
+            rgba(230, 242, 236, 0.9),
+            rgba(230, 242, 236, 0) 70%
+          ),
+          radial-gradient(
+            900px 600px at 85% 10%,
+            rgba(255, 255, 255, 0.55),
+            rgba(255, 255, 255, 0) 70%
+          ),
+          var(--offw);
+      }
+
+      /* ---------- intro ---------- */
+      #icon {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 72px;
+        height: 72px;
+        border: 2px solid var(--charcoal);
+        border-radius: 18px;
+        transform-origin: 50% 50%;
+      }
+      #icon svg {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+      }
+      #headline {
+        position: absolute;
+        left: 0;
+        top: 500px;
+        width: 1920px;
+        text-align: center;
+        font-family: Caslon, Georgia, serif;
+        font-weight: 500;
+        font-size: 92px;
+        line-height: 1.02;
+        color: var(--charcoal);
+        letter-spacing: -0.5px;
+      }
+      #headline .w {
+        display: inline-block;
+        will-change: transform, filter, opacity;
+      }
+      #morph {
+        position: absolute;
+        left: 0;
+        top: 0;
+        border-style: solid;
+        border-color: var(--charcoal);
+        background: #fff;
+        transform-origin: 0 0;
+      }
+
+      /* ---------- phone ---------- */
+      #phone {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 460px;
+        height: 940px;
+        transform-origin: 50% 50%;
+      }
+      #phone .frame {
+        position: absolute;
+        inset: 0;
+        border-radius: 72px;
+        background: linear-gradient(160deg, #ffffff 0%, #f6f5f1 55%, #ecebe6 100%);
+        box-shadow:
+          0 60px 110px -30px rgba(21, 47, 47, 0.28),
+          0 18px 40px -12px rgba(21, 47, 47, 0.16),
+          inset 0 0 0 1.5px rgba(255, 255, 255, 0.9),
+          inset 0 -3px 8px rgba(0, 0, 0, 0.06);
+      }
+      #pscreen {
+        position: absolute;
+        left: 16px;
+        top: 16px;
+        width: 428px;
+        height: 908px;
+        border-radius: 57px;
+        overflow: hidden;
+        background: #fbfbf9;
+      }
+      .scr {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 428px;
+        height: 908px;
+        overflow: hidden;
+      }
+      .paper {
+        background: #fbfbf9;
+      }
+      .paper::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(21, 47, 47, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(21, 47, 47, 0.035) 1px, transparent 1px);
+        background-size: 24px 24px;
+      }
+      .paper::after {
+        content: '';
+        position: absolute;
+        left: -80px;
+        right: -80px;
+        bottom: -160px;
+        height: 520px;
+        background: radial-gradient(
+          closest-side,
+          rgba(191, 250, 162, 0.32),
+          rgba(230, 242, 236, 0.25) 55%,
+          rgba(230, 242, 236, 0)
+        );
+      }
+      .paper > * {
+        z-index: 1;
+      }
+      .island {
+        position: absolute;
+        left: 154px;
+        top: 12px;
+        width: 120px;
+        height: 35px;
+        border-radius: 20px;
+        background: #0b0c0c;
+        z-index: 50;
+      }
+      .sbar {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 428px;
+        height: 56px;
+        z-index: 49;
+        font: 600 16px Inter;
+      }
+      .sbar .tm {
+        position: absolute;
+        left: 44px;
+        top: 20px;
+        font-weight: 700;
+      }
+      .sbar .ic {
+        position: absolute;
+        right: 38px;
+        top: 22px;
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .logo {
+        position: absolute;
+        left: 28px;
+        top: 70px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font: 500 16px Inter;
+        color: var(--charcoal);
+      }
+      .logo img {
+        width: 24px;
+        height: 24px;
+      }
+      .logo b {
+        font-weight: 500;
+        color: var(--g400);
+      }
+      .eyebrow {
+        position: absolute;
+        left: 28px;
+        font: 700 12px Inter;
+        letter-spacing: 0.12em;
+        color: var(--g700);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-transform: uppercase;
+      }
+      .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--g400);
+      }
+      .h1 {
+        position: absolute;
+        left: 28px;
+        width: 380px;
+        font-family: Caslon, Georgia, serif;
+        font-weight: 500;
+        color: var(--charcoal);
+        letter-spacing: -0.3px;
+      }
+      .body {
+        position: absolute;
+        left: 28px;
+        width: 370px;
+        font: 400 16px/1.45 Inter;
+        color: var(--slate);
+      }
+      .lbl {
+        position: absolute;
+        left: 28px;
+        font: 700 11px Inter;
+        letter-spacing: 0.12em;
+        color: var(--storm);
+      }
+      .btn {
+        position: absolute;
+        left: 28px;
+        width: 372px;
+        height: 56px;
+        border-radius: 14px;
+        background: var(--app);
+        color: #fff;
+        font: 700 17px Inter;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 24px -10px rgba(10, 127, 79, 0.55);
+      }
+      .btn.ghost {
+        background: transparent;
+        color: var(--app);
+        box-shadow: none;
+      }
+      .btn.outline {
+        background: #fff;
+        color: var(--charcoal);
+        box-shadow: inset 0 0 0 1.5px var(--lwarm);
+      }
+      .cell {
+        position: absolute;
+        top: 0;
+        width: 52px;
+        height: 64px;
+        text-align: center;
+        font: 500 32px/56px Inter;
+        color: var(--charcoal);
+      }
+      .cell i {
+        position: absolute;
+        left: 4px;
+        right: 4px;
+        bottom: 0;
+        height: 3px;
+        border-radius: 2px;
+        background: var(--lwarm);
+      }
+      .caret {
+        position: absolute;
+        left: 25px;
+        top: 12px;
+        width: 2px;
+        height: 34px;
+        background: var(--g500);
+      }
+      .bubble {
+        position: absolute;
+        left: 28px;
+        background: #fff;
+        border-radius: 20px;
+        box-shadow:
+          0 1px 0 rgba(21, 47, 47, 0.04),
+          0 12px 30px -14px rgba(21, 47, 47, 0.25);
+        font: 400 16px/1.38 Inter;
+        color: var(--charcoal);
+        transform-origin: 0% 100%;
+      }
+      .ripple {
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        margin: -30px 0 0 -30px;
+        border-radius: 50%;
+        background: rgba(0, 135, 77, 0.18);
+        border: 2px solid rgba(0, 135, 77, 0.35);
+        pointer-events: none;
+        opacity: 0;
+        z-index: 60;
+      }
+
+      /* notification */
+      #banner {
+        position: absolute;
+        left: 40px;
+        top: 0;
+        width: 348px;
+        padding: 14px 16px 15px 64px;
+        border-radius: 20px;
+        background: rgba(252, 252, 250, 0.94);
+        box-shadow:
+          0 20px 40px -18px rgba(21, 47, 47, 0.45),
+          0 2px 8px rgba(21, 47, 47, 0.08);
+        z-index: 55;
+        font: 400 14.5px/1.32 Inter;
+        color: var(--charcoal);
+      }
+      #banner .ni {
+        position: absolute;
+        left: 14px;
+        top: 15px;
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: #fff;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #banner .ni img {
+        width: 28px;
+        height: 28px;
+      }
+      #banner .nt {
+        font-weight: 700;
+        font-size: 14.5px;
+        display: flex;
+        justify-content: space-between;
+      }
+      #banner .nt span {
+        font-weight: 400;
+        color: var(--storm);
+        font-size: 12.5px;
+      }
+
+      /* sheet / list */
+      .row {
+        position: absolute;
+        left: 24px;
+        width: 380px;
+        height: 64px;
+      }
+      .row .th {
+        position: absolute;
+        left: 0;
+        top: 8px;
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background-size: cover;
+        background-position: center;
+      }
+      .row .tt {
+        position: absolute;
+        left: 62px;
+        top: 11px;
+        font: 500 16.5px Inter;
+        color: var(--charcoal);
+        white-space: nowrap;
+      }
+      .row .st {
+        position: absolute;
+        left: 62px;
+        top: 34px;
+        font: 400 13.5px Inter;
+        color: var(--storm);
+        white-space: nowrap;
+      }
+      .row .pl {
+        position: absolute;
+        right: 0;
+        top: 15px;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--app);
+        box-shadow: 0 4px 10px -4px rgba(10, 127, 79, 0.6);
+      }
+      .row .pl::after {
+        content: '';
+        position: absolute;
+        left: 13px;
+        top: 10px;
+        border-left: 11px solid #fff;
+        border-top: 7px solid transparent;
+        border-bottom: 7px solid transparent;
+      }
+      .row .sep {
+        position: absolute;
+        left: 62px;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        background: #eeede8;
+      }
+      .pill {
+        display: inline-block;
+        font: 700 11px Inter;
+        padding: 3px 8px;
+        border-radius: 20px;
+        background: var(--g100);
+        color: var(--g900);
+        margin-left: 6px;
+        vertical-align: 1px;
+      }
+
+      /* ---------- laptop ---------- */
+      #laptop {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1520px;
+        height: 960px;
+        transform-origin: 50% 50%;
+      }
+      #laptop .lid {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1520px;
+        height: 940px;
+        border-radius: 36px;
+        background: linear-gradient(170deg, #ffffff, #f1f0ec 60%, #e7e6e1);
+        box-shadow:
+          0 70px 120px -40px rgba(21, 47, 47, 0.3),
+          0 20px 50px -20px rgba(21, 47, 47, 0.18),
+          inset 0 0 0 1.5px rgba(255, 255, 255, 0.9);
+      }
+      #laptop .base {
+        position: absolute;
+        left: -70px;
+        top: 936px;
+        width: 1660px;
+        height: 28px;
+        border-radius: 4px 4px 22px 22px;
+        background: linear-gradient(#f4f3ef, #d9d7d0);
+        box-shadow: 0 18px 30px -16px rgba(21, 47, 47, 0.35);
+      }
+      #laptop .base::after {
+        content: '';
+        position: absolute;
+        left: 690px;
+        top: 0;
+        width: 280px;
+        height: 9px;
+        border-radius: 0 0 10px 10px;
+        background: #dcdad3;
+      }
+      #lscreen {
+        position: absolute;
+        left: 40px;
+        top: 20px;
+        width: 1440px;
+        height: 900px;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #123b30;
+      }
+      #wall {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(155deg, #1e473c 0%, #0e5b45 45%, #0f7a51 100%);
+      }
+      #menubar {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1440px;
+        height: 30px;
+        background: rgba(247, 247, 245, 0.8);
+        backdrop-filter: blur(10px);
+        font: 500 13.5px Inter;
+        color: var(--charcoal);
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        padding-left: 18px;
+        z-index: 3;
+      }
+      #menubar b {
+        font-weight: 700;
+      }
+      #menubar .clock {
+        position: absolute;
+        right: 18px;
+      }
+      #browser {
+        position: absolute;
+        left: 60px;
+        top: 46px;
+        width: 1320px;
+        height: 830px;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow:
+          0 40px 80px -20px rgba(0, 0, 0, 0.55),
+          0 0 0 1px rgba(0, 0, 0, 0.12);
+        z-index: 2;
+      }
+      #chrome {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1320px;
+        height: 46px;
+        background: #efeee9;
+        border-bottom: 1px solid #dddcd5;
+      }
+      #chrome .tl {
+        position: absolute;
+        top: 17px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+      }
+      #chrome .tab {
+        position: absolute;
+        left: 96px;
+        top: 8px;
+        height: 38px;
+        width: 240px;
+        border-radius: 10px 10px 0 0;
+        background: #fff;
+        font: 500 13px Inter;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding-left: 14px;
+        color: var(--charcoal);
+      }
+      #chrome .tab img {
+        width: 16px;
+        height: 16px;
+      }
+      #chrome .addr {
+        position: absolute;
+        left: 470px;
+        top: 9px;
+        width: 380px;
+        height: 28px;
+        border-radius: 14px;
+        background: #fff;
+        font: 400 13px Inter;
+        color: var(--storm);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: inset 0 0 0 1px #e2e1db;
+      }
+      #vp {
+        position: absolute;
+        left: 0;
+        top: 46px;
+        width: 1320px;
+        height: 784px;
+        overflow: hidden;
+      }
+      .page {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+
+      /* daily practice (dark) */
+      #p1 {
+        background: #0d1626;
+      }
+      #p1glow {
+        position: absolute;
+        inset: 0;
+      }
+      #cards {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+      }
+      #scrim,
+      #modal {
+        z-index: 5;
+      }
+      .nav {
+        position: absolute;
+        left: 20px;
+        top: 16px;
+        width: 1280px;
+        height: 62px;
+        border-radius: 31px;
+        display: flex;
+        align-items: center;
+        font: 500 15px Inter;
+        color: var(--dslate);
+      }
+      #p1 .nav {
+        background: rgba(236, 238, 242, 0.82);
+        box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.5);
+      }
+      .nav .lg {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-left: 18px;
+        margin-right: 22px;
+        font: 700 19px Inter;
+        color: #1d2a2a;
+      }
+      .nav .lg img {
+        width: 32px;
+        height: 32px;
+      }
+      .nav .lg b {
+        color: var(--g500);
+        font-weight: 700;
+      }
+      .nav .tb {
+        padding: 10px 16px;
+        border-radius: 24px;
+        white-space: nowrap;
+      }
+      .nav .tb.on {
+        background: #fff;
+        color: var(--g700);
+        font-weight: 700;
+      }
+      .nav .chip {
+        margin-left: auto;
+        margin-right: 10px;
+        padding: 9px 14px;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.7);
+        box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+        font: 700 14px Inter;
+        color: var(--charcoal);
+        white-space: nowrap;
+      }
+      .nav .chip small {
+        font: 700 11px Inter;
+        letter-spacing: 0.1em;
+        color: var(--storm);
+        margin-left: 6px;
+      }
+      .av {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: var(--g500);
+        color: #fff;
+        font: 700 15px/42px Inter;
+        text-align: center;
+        margin-right: 10px;
+        box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.7);
+      }
+      .card {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 270px;
+        height: 340px;
+        transform-origin: 50% 50%;
+      }
+      .card .art {
+        position: absolute;
+        inset: 0;
+        border-radius: 22px;
+        background-size: cover;
+        background-position: center;
+        box-shadow:
+          0 30px 60px -20px rgba(0, 0, 0, 0.6),
+          0 0 0 2px rgba(255, 255, 255, 0.18);
+      }
+      .card .sl {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: -44px;
+        text-align: center;
+        font:
+          italic 500 26px Caslon,
+          Georgia,
+          serif;
+        color: #fff;
+      }
+      .card .mins {
+        position: absolute;
+        left: 68px;
+        bottom: 16px;
+        width: 134px;
+        height: 36px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.22);
+        backdrop-filter: blur(6px);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+        font: 600 13px/36px Inter;
+        color: #fff;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+      }
+      .card .mins span:first-child {
+        background: rgba(255, 255, 255, 0.85);
+        color: #20262c;
+        border-radius: 14px;
+        padding: 0 10px;
+        line-height: 28px;
+      }
+      .bigday {
+        position: absolute;
+        left: 0;
+        width: 1320px;
+        top: 112px;
+        text-align: center;
+        font:
+          italic 500 58px Caslon,
+          Georgia,
+          serif;
+        color: #fff;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      }
+      .ptitle {
+        position: absolute;
+        left: 0;
+        width: 1320px;
+        text-align: center;
+        font:
+          500 38px Caslon,
+          Georgia,
+          serif;
+        color: #fff;
+      }
+      .pdesc {
+        position: absolute;
+        left: 360px;
+        width: 600px;
+        text-align: center;
+        font: 400 16px/1.55 Inter;
+        color: rgba(255, 255, 255, 0.78);
+      }
+      .arrow {
+        position: absolute;
+        top: 578px;
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+      }
+      .arrow svg {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+      }
+      #toast {
+        position: absolute;
+        left: 916px;
+        top: 96px;
+        width: 384px;
+        height: 78px;
+        border-radius: 18px;
+        background: rgba(252, 252, 250, 0.96);
+        box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.6);
+        padding: 15px 16px 0 70px;
+        font: 400 13.5px/1.35 Inter;
+        color: var(--storm);
+      }
+      #toast b {
+        display: block;
+        font: 700 15px Inter;
+        color: var(--charcoal);
+        margin-bottom: 2px;
+      }
+      #toast .ti {
+        position: absolute;
+        left: 16px;
+        top: 17px;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: var(--g50);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #toast .cnt {
+        position: absolute;
+        right: 16px;
+        top: 16px;
+        font: 700 12px Inter;
+        color: var(--g700);
+        background: var(--g100);
+        border-radius: 12px;
+        padding: 4px 9px;
+      }
+      #player {
+        position: absolute;
+        left: 470px;
+        top: 560px;
+        width: 380px;
+        height: 56px;
+        border-radius: 28px;
+        background: rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(10px);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+      }
+      #player .pb {
+        position: absolute;
+        left: 8px;
+        top: 8px;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #fff;
+      }
+      #player .pb::before,
+      #player .pb::after {
+        content: '';
+        position: absolute;
+        top: 13px;
+        width: 4px;
+        height: 14px;
+        border-radius: 2px;
+        background: #1b2530;
+      }
+      #player .pb::before {
+        left: 14px;
+      }
+      #player .pb::after {
+        left: 22px;
+      }
+      #player .tr {
+        position: absolute;
+        left: 62px;
+        right: 84px;
+        top: 26px;
+        height: 4px;
+        border-radius: 2px;
+        background: rgba(255, 255, 255, 0.25);
+      }
+      #player .fl {
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 4px;
+        border-radius: 2px;
+        background: #fff;
+      }
+      #player .tm {
+        position: absolute;
+        right: 18px;
+        top: 18px;
+        font: 600 13px Inter;
+        color: #fff;
+        font-variant-numeric: tabular-nums;
+      }
+      #nowchip {
+        position: absolute;
+        left: 560px;
+        top: 82px;
+        width: 200px;
+        height: 30px;
+        border-radius: 15px;
+        background: rgba(191, 250, 162, 0.16);
+        box-shadow: inset 0 0 0 1px rgba(191, 250, 162, 0.4);
+        font: 700 12px/30px Inter;
+        letter-spacing: 0.06em;
+        color: var(--g100);
+        text-align: center;
+      }
+      .ring {
+        position: absolute;
+        border-radius: 50%;
+        border: 2px solid rgba(191, 250, 162, 0.55);
+        box-shadow:
+          0 0 60px rgba(191, 250, 162, 0.25),
+          inset 0 0 50px rgba(191, 250, 162, 0.12);
+      }
+      #breath {
+        position: absolute;
+        left: 0;
+        width: 1320px;
+        top: 676px;
+        text-align: center;
+        font:
+          italic 500 30px Caslon,
+          Georgia,
+          serif;
+        color: var(--g100);
+      }
+
+      /* reflection modal */
+      #scrim {
+        position: absolute;
+        inset: 0;
+        background: rgba(10, 18, 24, 0.5);
+        backdrop-filter: blur(10px);
+      }
+      #modal {
+        position: absolute;
+        left: 340px;
+        top: 94px;
+        width: 640px;
+        height: 612px;
+        border-radius: 30px;
+        background: linear-gradient(170deg, #f4f3ee, #ecebe5);
+        box-shadow:
+          0 50px 90px -30px rgba(0, 0, 0, 0.6),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+        overflow: hidden;
+      }
+      #modal::before {
+        content: '';
+        position: absolute;
+        left: 120px;
+        top: -120px;
+        width: 420px;
+        height: 320px;
+        background: radial-gradient(
+          closest-side,
+          rgba(191, 250, 162, 0.35),
+          rgba(191, 250, 162, 0)
+        );
+      }
+      #modal .mh {
+        position: absolute;
+        left: 44px;
+        top: 40px;
+        font: 700 13px Inter;
+        letter-spacing: 0.1em;
+        color: var(--dslate);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      #modal .mh i {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--g50);
+        display: inline-block;
+        position: relative;
+      }
+      #modal .mh i::after {
+        content: '';
+        position: absolute;
+        left: 7px;
+        top: 7px;
+        width: 8px;
+        height: 8px;
+        border: 2px solid var(--g500);
+        border-radius: 50%;
+      }
+      #modal .nn {
+        position: absolute;
+        right: 44px;
+        top: 40px;
+        font: 500 14px Inter;
+        color: var(--dslate);
+      }
+      #modal h3 {
+        position: absolute;
+        left: 44px;
+        top: 78px;
+        font: 700 36px Inter;
+        letter-spacing: -0.6px;
+        color: var(--charcoal);
+      }
+      #modal h3 em {
+        font:
+          italic 500 46px Caslon,
+          Georgia,
+          serif;
+        letter-spacing: 0;
+      }
+      #modal .md {
+        position: absolute;
+        left: 44px;
+        top: 140px;
+        width: 520px;
+        font: 400 15.5px/1.5 Inter;
+        color: var(--slate);
+      }
+      #modal .st {
+        position: absolute;
+        left: 44px;
+        top: 206px;
+        height: 56px;
+        width: 552px;
+      }
+      #modal .st .w {
+        position: absolute;
+        left: 0;
+        top: 0;
+        font:
+          italic 500 50px Caslon,
+          Georgia,
+          serif;
+        color: var(--g700);
+        white-space: nowrap;
+      }
+      #modal .st .s {
+        position: absolute;
+        top: 26px;
+        font: 400 15.5px Inter;
+        color: var(--slate);
+        white-space: nowrap;
+      }
+      #modal .trk {
+        position: absolute;
+        left: 44px;
+        top: 276px;
+        width: 552px;
+        height: 12px;
+        border-radius: 6px;
+        background: linear-gradient(90deg, #f1c7b5, #e9d9a8 45%, #bfe2c6 75%, #b7e3c3);
+      }
+      #modal .knob {
+        position: absolute;
+        top: 258px;
+        width: 48px;
+        height: 48px;
+        margin-left: -24px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow:
+          0 0 0 3px #7dc79c,
+          0 6px 14px rgba(0, 0, 0, 0.18);
+      }
+      #modal .knob::after {
+        content: '';
+        position: absolute;
+        left: 20px;
+        top: 20px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--g500);
+      }
+      #modal .lb {
+        position: absolute;
+        top: 318px;
+        width: 110px;
+        margin-left: -55px;
+        text-align: center;
+        font: 500 14px Inter;
+        color: var(--dslate);
+      }
+      #modal hr {
+        position: absolute;
+        left: 44px;
+        top: 356px;
+        width: 552px;
+        border: 0;
+        height: 1px;
+        background: #dcdad3;
+      }
+      #modal .q {
+        position: absolute;
+        left: 44px;
+        top: 378px;
+        font: 700 16px Inter;
+        color: var(--charcoal);
+      }
+      #modal .opt {
+        position: absolute;
+        right: 44px;
+        top: 380px;
+        font: 400 14px Inter;
+        color: var(--dslate);
+      }
+      #modal .ta {
+        position: absolute;
+        left: 44px;
+        top: 410px;
+        width: 552px;
+        height: 86px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.75);
+        box-shadow: inset 0 0 0 1px #e1dfd8;
+        padding: 16px 20px;
+        font: 400 16px/1.4 Inter;
+        color: var(--charcoal);
+      }
+      #modal .ta .ph {
+        color: #8b9097;
+      }
+      #modal .sub {
+        position: absolute;
+        left: 44px;
+        top: 520px;
+        width: 552px;
+        height: 56px;
+        border-radius: 28px;
+        background: linear-gradient(90deg, #33b07f, #21a35a);
+        color: #fff;
+        font: 700 17px/56px Inter;
+        text-align: center;
+        box-shadow: 0 14px 26px -12px rgba(33, 163, 90, 0.7);
+      }
+
+      /* analytics (light) */
+      #p3 {
+        background: #f7f7f5;
+      }
+      #p3 .nav {
+        background: #fff;
+        box-shadow:
+          0 8px 30px -14px rgba(21, 47, 47, 0.25),
+          0 0 0 1px #ecebe6;
+        height: 60px;
+        top: 14px;
+      }
+      .acard {
+        position: absolute;
+        background: #fff;
+        border-radius: 24px;
+        box-shadow:
+          0 0 0 1px #e9e8e2,
+          0 10px 30px -22px rgba(21, 47, 47, 0.3);
+        overflow: hidden;
+      }
+      .acard h4 {
+        position: absolute;
+        left: 26px;
+        top: 22px;
+        font:
+          500 24px Caslon,
+          Georgia,
+          serif;
+        color: var(--charcoal);
+      }
+      .achip {
+        position: absolute;
+        left: 26px;
+        font: 500 12.5px Inter;
+        color: var(--dslate);
+        padding: 5px 11px;
+        border-radius: 14px;
+        box-shadow: inset 0 0 0 1px #e1e0da;
+      }
+      .big {
+        position: absolute;
+        font:
+          500 46px Caslon,
+          Georgia,
+          serif;
+        color: var(--charcoal);
+      }
+      .vs {
+        position: absolute;
+        right: 24px;
+        font: 400 12.5px Inter;
+        color: var(--storm);
+        text-align: right;
+      }
+      .vs b {
+        display: block;
+        color: var(--g700);
+        font-weight: 700;
+        font-size: 14px;
+        margin-top: 3px;
+      }
+      .dots {
+        position: absolute;
+        display: grid;
+        grid-template-columns: repeat(9, 14px);
+        gap: 7px;
+      }
+      .dots i {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: #eef0ee;
+        display: block;
+      }
+      .hatch {
+        background: repeating-linear-gradient(
+          135deg,
+          rgba(2, 164, 81, 0.16) 0 2px,
+          rgba(2, 164, 81, 0.05) 2px 9px
+        );
+      }
+      .vpill {
+        position: absolute;
+        left: 50%;
+        width: 42px;
+        margin-left: -21px;
+        height: 22px;
+        border-radius: 11px;
+        font: 700 12px/22px Inter;
+        text-align: center;
+      }
+      .dash {
+        position: absolute;
+        left: 26px;
+        width: 308px;
+        height: 8px;
+      }
+      .dash .bg,
+      .dash .fg {
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 8px;
+        background-size: 12px 8px;
+      }
+      .dash .bg {
+        width: 308px;
+        background-image: linear-gradient(90deg, #e7e6e1 0 9px, transparent 9px);
+      }
+      #insight {
+        background: linear-gradient(150deg, #c99a63 0%, #b8a07a 35%, #7fa69b 70%, #6f9fa8 100%);
+      }
+      #insight::before {
+        content: '';
+        position: absolute;
+        inset: -40px;
+        background:
+          radial-gradient(260px 160px at 20% 20%, rgba(255, 226, 170, 0.55), transparent),
+          radial-gradient(260px 200px at 90% 90%, rgba(120, 190, 200, 0.6), transparent);
+      }
+
+      /* cursor */
+      #cursor {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 30px;
+        height: 40px;
+        z-index: 20;
+        transform-origin: 3px 3px;
+      }
+      #cring {
+        position: absolute;
+        width: 56px;
+        height: 56px;
+        margin: -28px 0 0 -28px;
+        border-radius: 50%;
+        border: 3px solid rgba(255, 255, 255, 0.9);
+        z-index: 19;
+        opacity: 0;
+      }
+
+      /* connector & outro */
+      #lines {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: visible;
+        pointer-events: none;
+      }
+      #outro {
+        position: absolute;
+        inset: 0;
+      }
+      #mark {
+        position: absolute;
+        left: 880px;
+        top: 330px;
+        width: 160px;
+        height: 160px;
+      }
+      #word {
+        position: absolute;
+        left: 810px;
+        top: 362px;
+        height: 96px;
+        width: auto;
+      }
+      #tag {
+        position: absolute;
+        left: 0;
+        width: 1920px;
+        top: 560px;
+        text-align: center;
+        font:
+          500 54px Caslon,
+          Georgia,
+          serif;
+        color: var(--charcoal);
+      }
+
+      /* preview controls */
+      #ctl {
+        position: fixed;
+        left: 50%;
+        bottom: 14px;
+        transform: translateX(-50%);
+        width: min(900px, 90vw);
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.92);
+        padding: 8px 14px;
+        border-radius: 12px;
+        font: 12px Inter;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        z-index: 999;
+      }
+      #ctl input {
+        flex: 1;
+      }
+      #ctl button {
+        font: 600 12px Inter;
+        padding: 6px 12px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        background: #fff;
+        cursor: pointer;
+      }
+      body.render #ctl {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage">
+      <div id="ground"></div>
+
+      <!-- ===== INTRO ===== -->
+      <div id="headline">
+        <span class="w">Calm</span> <span class="w">that</span> <span class="w">starts</span>
+        <span class="w">in</span> <span class="w">class</span><br /><span class="w">can</span>
+        <span class="w">keep</span> <span class="w">going</span> <span class="w">at</span>
+        <span class="w"><em>home.</em></span>
+      </div>
+
+      <div id="morph">
+        <svg
+          id="micon"
+          width="40"
+          height="40"
+          viewBox="0 0 40 40"
+          fill="none"
+          stroke="#282b2f"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          style="position: absolute; left: 50%; top: 50%; margin: -20px 0 0 -20px"
+        >
+          <circle cx="20" cy="20" r="14" />
+          <path d="M20 9 L23 20 L20 31 L17 20 Z" />
+          <path d="M9 20 L20 17.5 L31 20 L20 22.5 Z" opacity=".55" />
+        </svg>
+      </div>
+      <!-- ===== PHONE (family app) ===== -->
+      <div id="phone">
+        <div class="frame"></div>
+        <div id="pscreen">
+          <div class="island"></div>
+          <div class="sbar" id="sbar">
+            <span class="tm" id="ptm">8:58</span
+            ><span class="ic"
+              ><svg width="18" height="12" viewBox="0 0 18 12">
+                <rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor" />
+                <rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor" />
+                <rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor" />
+                <rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor" /></svg
+              ><svg width="26" height="13" viewBox="0 0 26 13">
+                <rect
+                  x=".5"
+                  y=".5"
+                  width="22"
+                  height="12"
+                  rx="3.5"
+                  fill="none"
+                  stroke="currentColor"
+                  opacity=".45"
+                />
+                <rect x="2.5" y="2.5" width="16" height="8" rx="2" fill="currentColor" />
+                <rect
+                  x="23.5"
+                  y="4.5"
+                  width="2"
+                  height="4"
+                  rx="1"
+                  fill="currentColor"
+                  opacity=".45"
+                /></svg
+            ></span>
+          </div>
+
+          <!-- A: Tune In code -->
+          <div class="scr paper" id="sA">
+            <div class="logo"><img src="assets/mark-compass.png" alt="" />inner<b>Explorer</b></div>
+            <div class="eyebrow" style="top: 130px"><span class="dot"></span>Tune In</div>
+            <div class="h1" style="top: 152px; font-size: 50px; line-height: 1">
+              Your Tune In <em>code.</em>
+            </div>
+            <div class="body" style="top: 222px">
+              Your child's teacher sends it by email. It's 6 letters and numbers, and it links you
+              to one classroom.
+            </div>
+            <div class="lbl" style="top: 318px">TUNE IN CODE</div>
+            <div
+              class="abs"
+              id="cells"
+              style="left: 28px; top: 340px; width: 372px; height: 64px"
+            ></div>
+            <div
+              class="abs"
+              style="left: 28px; top: 418px; font: 600 14px Inter; color: var(--app)"
+            >
+              ⧉ Paste
+            </div>
+            <div class="bubble" id="bub1" style="top: 470px; padding: 14px 18px; width: 330px">
+              Found it: <b>Ms. Rivera's 2nd Grade</b> at Lincoln Elementary.
+            </div>
+            <div
+              class="bubble"
+              id="bub2"
+              style="top: 558px; padding: 12px 18px; width: 96px; height: 46px"
+            >
+              <svg
+                id="scrib1"
+                width="60"
+                height="24"
+                viewBox="0 0 60 24"
+                style="position: absolute; left: 18px; top: 11px"
+                fill="none"
+              >
+                <path
+                  stroke="#00874d"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <div class="btn" id="btnA" style="top: 626px">Connect</div>
+          </div>
+
+          <!-- B: You're tuned in -->
+          <div class="scr paper" id="sB">
+            <div class="logo"><img src="assets/mark-compass.png" alt="" />inner<b>Explorer</b></div>
+            <div class="eyebrow" style="top: 134px">
+              <svg width="14" height="14" viewBox="0 0 14 14">
+                <circle cx="7" cy="7" r="7" fill="#02a451" />
+                <path
+                  d="M4 7.2l2 2 4-4.2"
+                  stroke="#fff"
+                  stroke-width="1.8"
+                  fill="none"
+                  stroke-linecap="round"
+                /></svg
+              >Connected to Ms. Rivera's 2nd Grade
+            </div>
+            <div
+              class="abs"
+              style="left: 28px; top: 158px; font: 500 15px Inter; color: var(--dslate)"
+            >
+              Lincoln Elementary
+            </div>
+            <div class="h1" style="top: 188px; font-size: 58px; line-height: 1">
+              You're tuned <em>in.</em>
+            </div>
+            <div
+              class="abs"
+              id="gcard"
+              style="
+                left: 22px;
+                top: 268px;
+                width: 384px;
+                height: 150px;
+                border-radius: 26px;
+                background:
+                  radial-gradient(240px 120px at 80% 10%, rgba(191, 250, 162, 0.35), transparent),
+                  linear-gradient(140deg, #0b4f37, #13734b 55%, #0e5a3e);
+                box-shadow: 0 20px 40px -20px rgba(11, 79, 55, 0.6);
+              "
+            ></div>
+            <div
+              class="abs"
+              style="
+                left: 0;
+                width: 428px;
+                top: 430px;
+                text-align: center;
+                font: 400 13px Inter;
+                color: var(--storm);
+              "
+            >
+              What it looks like on your lock screen
+            </div>
+            <div
+              class="abs"
+              style="
+                left: 28px;
+                top: 476px;
+                width: 372px;
+                font: 400 16px/1.42 Inter;
+                color: var(--slate);
+                padding-left: 34px;
+              "
+            >
+              <svg
+                style="position: absolute; left: 0; top: 2px"
+                width="18"
+                height="22"
+                viewBox="0 0 18 22"
+                fill="none"
+                stroke="#02a451"
+                stroke-width="1.8"
+              >
+                <rect x="2" y="1" width="14" height="20" rx="3" />
+                <path d="M7 17h4" /></svg
+              >Each time the teacher plays a practice, you'll get a notification and it appears in
+              your <b>Tune In</b> list.
+            </div>
+            <div
+              class="abs"
+              style="
+                left: 28px;
+                top: 572px;
+                width: 372px;
+                font: 400 16px/1.42 Inter;
+                color: var(--slate);
+                padding-left: 34px;
+              "
+            >
+              <svg
+                style="position: absolute; left: 0; top: 2px"
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="#02a451"
+                stroke-width="1.8"
+              >
+                <circle cx="10" cy="10" r="8.5" />
+                <path d="M10 5v5l3 2" /></svg
+              >Practices wait there for 7 days. Once you play one, it's cleared from the list.
+            </div>
+            <div class="btn" style="top: 652px">Allow notifications</div>
+            <div class="btn ghost" style="top: 716px; height: 40px">Not now</div>
+          </div>
+
+          <!-- C: Tune In sheet -->
+          <div class="scr" id="sC" style="background: linear-gradient(180deg, #59683a, #2f3b2a)">
+            <div
+              class="abs"
+              style="
+                left: -40px;
+                top: -40px;
+                width: 520px;
+                height: 220px;
+                background: url(assets/art-forest.jpg) center/cover;
+                filter: blur(18px) brightness(0.7);
+                opacity: 0.8;
+              "
+            ></div>
+            <div
+              class="abs"
+              id="sheet"
+              style="
+                left: 0;
+                top: 58px;
+                width: 428px;
+                height: 900px;
+                border-radius: 32px 32px 0 0;
+                background: #fbfbf9;
+                box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25);
+              "
+            >
+              <div
+                class="abs"
+                style="
+                  left: 194px;
+                  top: 10px;
+                  width: 40px;
+                  height: 5px;
+                  border-radius: 3px;
+                  background: #d8d7d1;
+                "
+              ></div>
+              <div class="abs" style="left: 24px; top: 32px; font: 700 24px Inter">Tune In</div>
+              <div
+                class="abs"
+                style="
+                  right: 22px;
+                  top: 28px;
+                  width: 38px;
+                  height: 38px;
+                  border-radius: 50%;
+                  background: #efeee9;
+                  font: 400 20px/38px Inter;
+                  text-align: center;
+                  color: var(--dslate);
+                "
+              >
+                ×
+              </div>
+              <div
+                class="abs"
+                id="live"
+                style="
+                  left: 20px;
+                  top: 84px;
+                  width: 388px;
+                  height: 156px;
+                  border-radius: 22px;
+                  overflow: hidden;
+                  background:
+                    radial-gradient(260px 140px at 85% 0%, rgba(191, 250, 162, 0.35), transparent),
+                    linear-gradient(135deg, #0d5a3e, #167a50);
+                "
+              >
+                <div
+                  class="abs"
+                  style="
+                    left: 10px;
+                    top: 10px;
+                    right: 10px;
+                    bottom: 10px;
+                    border-radius: 16px;
+                    background: rgba(255, 255, 255, 0.1);
+                    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+                  "
+                ></div>
+                <div
+                  class="abs"
+                  style="
+                    left: 24px;
+                    top: 24px;
+                    width: 56px;
+                    height: 56px;
+                    border-radius: 12px;
+                    background: url(assets/art-balloon.jpg) center/cover;
+                  "
+                ></div>
+                <div
+                  class="abs"
+                  style="left: 94px; top: 24px; font: 700 12px Inter; color: var(--g100)"
+                >
+                  ● Playing in Ms. Rivera's class
+                </div>
+                <div class="abs" style="left: 94px; top: 43px; font: 700 19px Inter; color: #fff">
+                  Letting Go
+                </div>
+                <div
+                  class="abs"
+                  style="
+                    left: 94px;
+                    top: 68px;
+                    font: 400 13px Inter;
+                    color: rgba(255, 255, 255, 0.65);
+                  "
+                >
+                  Lincoln Elementary · 5 min
+                </div>
+                <div
+                  class="abs"
+                  id="eq"
+                  style="right: 28px; top: 34px; width: 26px; height: 22px"
+                ></div>
+                <div
+                  class="abs"
+                  style="
+                    left: 24px;
+                    right: 24px;
+                    top: 106px;
+                    height: 4px;
+                    border-radius: 2px;
+                    background: rgba(255, 255, 255, 0.25);
+                  "
+                >
+                  <div
+                    class="abs"
+                    id="lfill"
+                    style="left: 0; top: 0; height: 4px; border-radius: 2px; background: #fff"
+                  ></div>
+                </div>
+                <div
+                  class="abs"
+                  id="lt0"
+                  style="
+                    left: 24px;
+                    top: 118px;
+                    font: 500 12px Inter;
+                    color: rgba(255, 255, 255, 0.75);
+                    font-variant-numeric: tabular-nums;
+                  "
+                >
+                  4:00
+                </div>
+                <div
+                  class="abs"
+                  id="lt1"
+                  style="
+                    right: 24px;
+                    top: 118px;
+                    font: 500 12px Inter;
+                    color: rgba(255, 255, 255, 0.75);
+                    font-variant-numeric: tabular-nums;
+                  "
+                >
+                  -1:00
+                </div>
+              </div>
+              <div
+                class="abs"
+                id="today"
+                style="left: 24px; top: 92px; font: 700 16px Inter; color: var(--charcoal)"
+              >
+                Today
+              </div>
+              <div
+                class="abs"
+                id="earl"
+                style="left: 24px; top: 262px; font: 700 16px Inter; color: var(--charcoal)"
+              >
+                Earlier
+              </div>
+              <div id="rows"></div>
+            </div>
+          </div>
+
+          <!-- D: Player (dark) -->
+          <div
+            class="scr"
+            id="sD"
+            style="background: linear-gradient(180deg, #4d5c6a 0%, #2e363e 55%, #1d2227 100%)"
+          >
+            <div
+              class="abs"
+              style="
+                left: -60px;
+                top: 80px;
+                width: 560px;
+                height: 520px;
+                background: url(assets/art-balloon.jpg) center/cover;
+                filter: blur(50px);
+                opacity: 0.45;
+              "
+            ></div>
+            <div
+              class="abs"
+              style="
+                left: 24px;
+                top: 64px;
+                width: 46px;
+                height: 46px;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.14);
+                font: 500 22px/44px Inter;
+                color: #fff;
+                text-align: center;
+              "
+            >
+              ‹
+            </div>
+            <div
+              class="abs"
+              style="
+                left: 0;
+                width: 428px;
+                top: 80px;
+                text-align: center;
+                font: 600 13px Inter;
+                letter-spacing: 0.14em;
+                color: rgba(255, 255, 255, 0.85);
+              "
+            >
+              DAY 13
+            </div>
+            <div
+              class="abs"
+              id="heart"
+              style="
+                right: 24px;
+                top: 64px;
+                width: 46px;
+                height: 46px;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.14);
+              "
+            >
+              <svg
+                style="position: absolute; inset: 0; margin: auto"
+                width="20"
+                height="18"
+                viewBox="0 0 20 18"
+              >
+                <path
+                  id="hpath"
+                  d="M10 16.5S1.5 11.4 1.5 5.6A4.1 4.1 0 0 1 10 3.4a4.1 4.1 0 0 1 8.5 2.2C18.5 11.4 10 16.5 10 16.5z"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-width="1.8"
+                />
+              </svg>
+            </div>
+            <div
+              class="abs"
+              id="dart"
+              style="
+                left: 84px;
+                top: 150px;
+                width: 260px;
+                height: 296px;
+                border-radius: 22px;
+                background: url(assets/art-balloon.jpg) center/cover;
+                box-shadow:
+                  0 30px 50px -20px rgba(0, 0, 0, 0.6),
+                  0 0 0 2px rgba(255, 255, 255, 0.2);
+              "
+            ></div>
+            <div
+              class="abs serif"
+              style="
+                left: 0;
+                width: 428px;
+                top: 478px;
+                text-align: center;
+                font-size: 44px;
+                color: #fff;
+              "
+            >
+              Letting Go
+            </div>
+            <div
+              class="abs"
+              style="
+                left: 34px;
+                width: 360px;
+                top: 556px;
+                height: 4px;
+                border-radius: 2px;
+                background: rgba(255, 255, 255, 0.28);
+              "
+            >
+              <div
+                class="abs"
+                id="dfill"
+                style="left: 0; top: 0; height: 4px; border-radius: 2px; background: #fff"
+              ></div>
+              <div
+                class="abs"
+                id="dknob"
+                style="
+                  top: -8px;
+                  width: 20px;
+                  height: 20px;
+                  margin-left: -10px;
+                  border-radius: 50%;
+                  background: #fff;
+                "
+              ></div>
+            </div>
+            <div
+              class="abs"
+              id="dt0"
+              style="
+                left: 34px;
+                top: 576px;
+                font: 500 13px Inter;
+                color: rgba(255, 255, 255, 0.8);
+                font-variant-numeric: tabular-nums;
+              "
+            >
+              1:30
+            </div>
+            <div
+              class="abs"
+              id="dt1"
+              style="
+                right: 34px;
+                top: 576px;
+                font: 500 13px Inter;
+                color: rgba(255, 255, 255, 0.8);
+                font-variant-numeric: tabular-nums;
+              "
+            >
+              -3:30
+            </div>
+            <div
+              class="abs"
+              style="
+                left: 82px;
+                top: 646px;
+                width: 54px;
+                height: 54px;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.12);
+                font: 700 12px/54px Inter;
+                text-align: center;
+                color: #fff;
+              "
+            >
+              ↺15
+            </div>
+            <div
+              class="abs"
+              style="
+                left: 170px;
+                top: 630px;
+                width: 88px;
+                height: 88px;
+                border-radius: 50%;
+                background: #fff;
+              "
+            >
+              <i
+                style="
+                  position: absolute;
+                  left: 33px;
+                  top: 30px;
+                  width: 7px;
+                  height: 28px;
+                  border-radius: 2px;
+                  background: #20262c;
+                "
+              ></i
+              ><i
+                style="
+                  position: absolute;
+                  left: 48px;
+                  top: 30px;
+                  width: 7px;
+                  height: 28px;
+                  border-radius: 2px;
+                  background: #20262c;
+                "
+              ></i>
+            </div>
+            <div
+              class="abs"
+              style="
+                left: 292px;
+                top: 646px;
+                width: 54px;
+                height: 54px;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.12);
+                font: 700 12px/54px Inter;
+                text-align: center;
+                color: #fff;
+              "
+            >
+              15↻
+            </div>
+            <div
+              class="abs"
+              style="
+                left: 110px;
+                top: 744px;
+                width: 208px;
+                height: 42px;
+                border-radius: 21px;
+                background: rgba(255, 255, 255, 0.12);
+                box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+                font: 700 14px/42px Inter;
+                color: #fff;
+                display: flex;
+                justify-content: space-around;
+                align-items: center;
+              "
+            >
+              <span
+                style="
+                  background: #fff;
+                  color: #20262c;
+                  border-radius: 16px;
+                  padding: 0 16px;
+                  line-height: 32px;
+                "
+                >5 min</span
+              ><span>10 min</span>
+            </div>
+          </div>
+
+          <!-- E: Welcome -->
+          <div class="scr paper" id="sE">
+            <div class="logo"><img src="assets/mark-compass.png" alt="" />inner<b>Explorer</b></div>
+            <div
+              class="abs"
+              style="right: 24px; top: 66px; display: flex; gap: 4px; font: 700 12px Inter"
+            >
+              <span
+                style="
+                  padding: 6px 10px;
+                  border-radius: 8px;
+                  background: #fff;
+                  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+                "
+                >EN</span
+              ><span style="padding: 6px 10px; color: var(--storm)">ES</span>
+            </div>
+            <div class="abs" id="fan" style="left: 0; top: 0; width: 428px; height: 440px"></div>
+            <div class="h1" id="eh" style="top: 404px; font-size: 58px; line-height: 0.98">
+              <span class="w2">Little</span> <span class="w2">moments</span><br /><span class="w2"
+                >of</span
+              >
+              <span class="w2"><em>calm.</em></span>
+            </div>
+            <div
+              class="abs"
+              id="ebar"
+              style="
+                left: 28px;
+                top: 528px;
+                width: 240px;
+                height: 4px;
+                border-radius: 2px;
+                background: linear-gradient(90deg, #006e51 0 33%, #057692 33% 66%, #fa7739 66%);
+              "
+            ></div>
+            <div class="body" id="ep" style="top: 550px">
+              Short, guided practices from your child's classroom, ready to share at home.
+            </div>
+            <div class="btn" id="eb1" style="top: 634px">Create account</div>
+            <div class="btn outline" id="eb2" style="top: 700px">I already have an account</div>
+          </div>
+
+          <div id="banner">
+            <div class="ni"><img src="assets/mark-compass.png" alt="" /></div>
+            <div class="nt">Tune In · Ms. Rivera's Class<span>now</span></div>
+            <div>Belly Breathing just played in class. Listen together at home.</div>
+          </div>
+          <div class="ripple" id="prip"></div>
+        </div>
+      </div>
+
+      <!-- ===== LAPTOP (platform) ===== -->
+      <div id="laptop">
+        <div class="base"></div>
+        <div class="lid"></div>
+        <div id="lscreen">
+          <div id="wall">
+            <svg
+              width="1440"
+              height="900"
+              viewBox="0 0 1440 900"
+              fill="none"
+              stroke="rgba(191,250,162,.16)"
+              stroke-width="22"
+              stroke-linecap="round"
+            >
+              <path d="M-60 640 C 220 520, 360 760, 640 600 S 1100 420, 1500 560" />
+              <path
+                d="M120 -40 C 260 220, 120 420, 380 560 S 520 860, 760 960"
+                stroke="rgba(255,255,255,.08)"
+              />
+              <path
+                d="M900 -40 C 980 200, 1240 220, 1180 460 S 1300 760, 1500 820"
+                stroke="rgba(68,187,74,.14)"
+              />
+              <path
+                d="M-40 220 C 240 260, 420 120, 700 200 S 1120 330, 1500 160"
+                stroke="rgba(255,255,255,.06)"
+              />
+            </svg>
+          </div>
+          <div id="menubar">
+            <b>innerExplorer</b><span>File</span><span>Edit</span><span>View</span
+            ><span>History</span><span>Window</span><span>Help</span
+            ><span class="clock" id="clock">Tue 9:02 AM</span>
+          </div>
+          <div id="browser">
+            <div id="chrome">
+              <i class="tl" style="left: 18px; background: #ec6a5e"></i
+              ><i class="tl" style="left: 38px; background: #f4bf4f"></i
+              ><i class="tl" style="left: 58px; background: #61c554"></i>
+              <div class="tab"><img src="assets/mark-compass.png" alt="" />Inner Explorer</div>
+              <div class="addr">app.innerexplorer.com</div>
+            </div>
+            <div id="vp">
+              <!-- P1: Daily Practice -->
+              <div class="page" id="p1">
+                <div id="p1glow"></div>
+                <div class="ring" id="ring1"></div>
+                <div class="ring" id="ring2"></div>
+                <div id="cards"></div>
+                <div class="bigday" id="bigday"><span id="bd0"></span></div>
+                <div id="nowchip">● NOW PLAYING IN CLASS</div>
+                <div class="ptitle" id="pt0" style="top: 600px"></div>
+                <div class="ptitle" id="pt1" style="top: 600px"></div>
+                <div class="pdesc" id="pd0" style="top: 656px"></div>
+                <div class="pdesc" id="pd1" style="top: 656px"></div>
+                <div id="breath"></div>
+                <div class="arrow" id="arL" style="left: 276px">
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 22 22"
+                    fill="none"
+                    stroke="#fff"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                  >
+                    <path d="M13 5 7 11l6 6" />
+                  </svg>
+                </div>
+                <div class="arrow" id="arR" style="left: 980px">
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 22 22"
+                    fill="none"
+                    stroke="#fff"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                  >
+                    <path d="M9 5l6 6-6 6" />
+                  </svg>
+                </div>
+                <div id="player">
+                  <div class="pb"></div>
+                  <div class="tr"><div class="fl" id="pfill"></div></div>
+                  <div class="tm" id="ptime">0:00</div>
+                </div>
+                <div class="nav">
+                  <div class="lg">
+                    <img src="assets/mark-compass.png" alt="" />inner<b>Explorer</b>
+                  </div>
+                  <span class="tb on">Daily Practice</span><span class="tb">School Safety</span
+                  ><span class="tb">Support Staff</span><span class="tb">Transitions</span
+                  ><span class="tb">Sound</span><span class="tb">Educator Wellbeing</span>
+                  <span class="chip">Ms. Rivera<small>2ND GRADE</small></span>
+                  <div class="av">MR</div>
+                </div>
+                <div id="toast">
+                  <div class="ti">
+                    <img src="assets/mark-compass.png" alt="" width="28" height="28" />
+                  </div>
+                  <b>A family tuned in</b>Maya's family · Ms. Rivera's 2nd Grade<span
+                    class="cnt"
+                    id="famcnt"
+                    >19 families</span
+                  >
+                </div>
+                <!-- P2: reflection -->
+                <div id="scrim"></div>
+                <div id="modal">
+                  <div class="mh"><i></i>DAY 13 · DAILY PRACTICE · 5 MIN</div>
+                  <div class="nn">Not now</div>
+                  <h3>How did the room <em>feel after?</em></h3>
+                  <div class="md">
+                    Slide to where your class landed in order to better understand your classroom
+                    journey
+                  </div>
+                  <div class="st">
+                    <div class="w" id="sw0">Steady</div>
+                    <div class="s" id="ss0">holding even</div>
+                    <div class="w" id="sw1">Calm</div>
+                    <div class="s" id="ss1">quieter than they came in</div>
+                  </div>
+                  <div class="trk"></div>
+                  <div class="lb" style="left: 99px">Restless</div>
+                  <div class="lb" style="left: 209px">Unsettled</div>
+                  <div class="lb" style="left: 320px" id="lbSteady">Steady</div>
+                  <div class="lb" style="left: 430px" id="lbCalm">Calm</div>
+                  <div class="lb" style="left: 541px">Bright</div>
+                  <div class="knob" id="knob"></div>
+                  <hr />
+                  <div class="q">What stood out about today's practice?</div>
+                  <div class="opt">Optional</div>
+                  <div class="ta" id="ta"><span class="ph">A sentence is plenty…</span></div>
+                  <div class="sub" id="submit">Submit</div>
+                </div>
+              </div>
+              <!-- P3: Analytics -->
+              <div class="page" id="p3">
+                <div class="nav">
+                  <div class="lg">
+                    <img src="assets/mark-compass.png" alt="" />inner<b>Explorer</b>
+                  </div>
+                  <span style="margin-left: auto" class="tb">Home</span><span class="tb">Admin</span
+                  ><span
+                    class="tb"
+                    style="
+                      color: var(--g700);
+                      font-weight: 700;
+                      box-shadow: inset 0 0 0 1px #e1e0da;
+                    "
+                    >Analytics</span
+                  ><span class="tb">Impact</span>
+                  <span style="width: 1px; height: 26px; background: #e1e0da; margin: 0 10px"></span
+                  ><span class="tb" style="font-weight: 700; color: var(--charcoal)"
+                    >← Go to the platform</span
+                  ><span class="tb" style="font-weight: 700; color: var(--charcoal)">Get Help</span>
+                  <div class="av">JD</div>
+                </div>
+                <div class="abs serif" id="ovt" style="left: 120px; top: 92px; font-size: 52px">
+                  Overview
+                </div>
+                <div
+                  class="abs"
+                  id="ovd"
+                  style="
+                    right: 120px;
+                    top: 104px;
+                    display: flex;
+                    gap: 10px;
+                    align-items: center;
+                    font: 500 14px Inter;
+                    color: var(--dslate);
+                  "
+                >
+                  <span class="achip" style="position: static">Mar 2 – Mar 6</span
+                  ><span style="font-size: 12.5px; color: var(--storm)">compared to</span
+                  ><span class="achip" style="position: static">Feb 23 – Feb 27</span
+                  ><span class="achip" style="position: static">Weekly ⌄</span>
+                </div>
+                <div
+                  class="acard"
+                  id="c1"
+                  style="left: 120px; top: 176px; width: 700px; height: 322px"
+                >
+                  <h4>User Adoption</h4>
+                  <div
+                    class="abs"
+                    style="left: 40px; top: 70px; font: 400 12.5px Inter; color: var(--storm)"
+                  >
+                    Registered
+                    <div id="u1" style="font-size: 14px; margin-top: 3px">0</div>
+                  </div>
+                  <div
+                    class="abs"
+                    style="left: 270px; top: 70px; font: 400 12.5px Inter; color: var(--storm)"
+                  >
+                    Active Users
+                    <div id="u2" style="font-size: 14px; margin-top: 3px">0</div>
+                  </div>
+                  <div
+                    class="abs"
+                    style="left: 490px; top: 70px; font: 700 12.5px Inter; color: var(--charcoal)"
+                  >
+                    Engaged
+                    <div id="u3" style="font-size: 14px; margin-top: 3px">0</div>
+                  </div>
+                  <div
+                    class="abs"
+                    style="
+                      left: 40px;
+                      top: 130px;
+                      width: 620px;
+                      height: 160px;
+                      border-top: 1px solid #eeede8;
+                      border-bottom: 1px solid #eeede8;
+                    "
+                  >
+                    <div
+                      style="
+                        position: absolute;
+                        left: 0;
+                        right: 0;
+                        top: 53px;
+                        height: 1px;
+                        background: #f1f0eb;
+                      "
+                    ></div>
+                    <div
+                      style="
+                        position: absolute;
+                        left: 0;
+                        right: 0;
+                        top: 106px;
+                        height: 1px;
+                        background: #f1f0eb;
+                      "
+                    ></div>
+                  </div>
+                  <div class="abs hatch" id="b1" style="left: 40px; bottom: 32px; width: 200px">
+                    <div class="vpill" style="top: -12px; background: #cfeedd; color: #fff" id="v1">
+                      412
+                    </div>
+                  </div>
+                  <div class="abs hatch" id="b2" style="left: 250px; bottom: 32px; width: 200px">
+                    <div class="vpill" style="top: -12px; background: #dff3e8; color: #fff" id="v2">
+                      368
+                    </div>
+                  </div>
+                  <div
+                    class="abs"
+                    id="b3"
+                    style="
+                      left: 460px;
+                      bottom: 32px;
+                      width: 200px;
+                      background: linear-gradient(180deg, #139a4f, #3fc277);
+                      box-shadow: 0 14px 40px -6px rgba(2, 164, 81, 0.45);
+                    "
+                  >
+                    <div class="vpill" style="top: -12px; background: #139a4f; color: #fff" id="v3">
+                      341
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="acard"
+                  id="c2"
+                  style="left: 840px; top: 176px; width: 360px; height: 322px"
+                >
+                  <h4>Mindful Minutes</h4>
+                  <div class="big" id="mm" style="left: 24px; top: 62px; font-size: 84px">0</div>
+                  <div
+                    class="abs"
+                    id="mmchip"
+                    style="
+                      left: 250px;
+                      top: 110px;
+                      font: 700 13px Inter;
+                      color: var(--g700);
+                      background: var(--g100);
+                      padding: 4px 9px;
+                      border-radius: 12px;
+                    "
+                  >
+                    ▲ 18%
+                  </div>
+                  <div
+                    class="abs"
+                    style="
+                      left: 26px;
+                      top: 212px;
+                      width: 308px;
+                      display: flex;
+                      justify-content: space-between;
+                      font: 400 15px Inter;
+                      color: var(--dslate);
+                    "
+                  >
+                    <span>Teachers</span><b id="mt" style="color: var(--charcoal)">0 min</b>
+                  </div>
+                  <div class="dash" style="top: 240px">
+                    <div class="bg"></div>
+                    <div
+                      class="fg"
+                      id="d1"
+                      style="
+                        background-image: linear-gradient(90deg, #14a05a 0 9px, transparent 9px);
+                      "
+                    ></div>
+                  </div>
+                  <div
+                    class="abs"
+                    style="
+                      left: 26px;
+                      top: 260px;
+                      width: 308px;
+                      display: flex;
+                      justify-content: space-between;
+                      font: 400 15px Inter;
+                      color: var(--dslate);
+                    "
+                  >
+                    <span>District Admins</span><b id="ma" style="color: var(--charcoal)">0 min</b>
+                  </div>
+                  <div class="dash" style="top: 288px">
+                    <div class="bg"></div>
+                    <div
+                      class="fg"
+                      id="d2"
+                      style="
+                        background-image: linear-gradient(90deg, #ea8a2e 0 9px, transparent 9px);
+                      "
+                    ></div>
+                  </div>
+                </div>
+                <div
+                  class="acard"
+                  id="c3"
+                  style="left: 120px; top: 518px; width: 255px; height: 236px"
+                >
+                  <h4 style="font-size: 22px">Retention</h4>
+                  <div class="achip" style="top: 62px">Peak: 96%</div>
+                  <svg
+                    class="abs"
+                    style="left: 24px; top: 104px"
+                    width="210"
+                    height="110"
+                    viewBox="0 0 210 110"
+                  >
+                    <path
+                      d="M0 100H210M0 55H210M0 10H210"
+                      stroke="#f0efea"
+                      stroke-dasharray="3 4"
+                    />
+                    <path
+                      id="ret"
+                      d="M2 70 C 30 66, 40 40, 70 38 S 110 30, 140 22 S 180 12, 208 14"
+                      fill="none"
+                      stroke="#e87aa8"
+                      stroke-width="2.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </div>
+                <div
+                  class="acard"
+                  id="c4"
+                  style="left: 395px; top: 518px; width: 255px; height: 236px"
+                >
+                  <h4 style="font-size: 22px">Practice Sessions</h4>
+                  <div class="achip" style="top: 62px">Peak: Tue</div>
+                  <div class="big" id="ps" style="left: 26px; top: 96px">0</div>
+                  <div class="vs" style="top: 104px">vs last period<b>▲ 12%</b></div>
+                  <div class="dots" id="dots1" style="left: 26px; top: 162px"></div>
+                </div>
+                <div
+                  class="acard"
+                  id="c5"
+                  style="left: 670px; top: 518px; width: 255px; height: 236px"
+                >
+                  <h4 style="font-size: 22px">Active Educators</h4>
+                  <div class="achip" style="top: 62px">Highest: Wed</div>
+                  <div class="big" id="ae" style="left: 26px; top: 96px">0</div>
+                  <div class="vs" style="top: 104px">vs last period<b>▲ 9%</b></div>
+                  <div class="dots" id="dots2" style="left: 26px; top: 162px"></div>
+                </div>
+                <div
+                  class="acard"
+                  id="insight"
+                  style="left: 945px; top: 518px; width: 255px; height: 236px"
+                >
+                  <div
+                    class="abs"
+                    style="
+                      left: 22px;
+                      top: 22px;
+                      padding: 6px 12px;
+                      border-radius: 16px;
+                      background: rgba(255, 255, 255, 0.22);
+                      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+                      font: 600 13px Inter;
+                      color: #fff;
+                    "
+                  >
+                    ✦ Insights
+                  </div>
+                  <div
+                    class="abs serif"
+                    id="ins"
+                    style="left: 22px; top: 96px; font-size: 64px; color: #fff"
+                  >
+                    0%
+                  </div>
+                  <div
+                    class="abs"
+                    style="
+                      left: 22px;
+                      top: 172px;
+                      width: 215px;
+                      font: 700 13.5px/1.35 Inter;
+                      color: #fff;
+                    "
+                  >
+                    Engagement rate up 29 pts vs last period.
+                  </div>
+                  <div
+                    class="abs"
+                    style="
+                      left: 22px;
+                      top: 214px;
+                      width: 211px;
+                      height: 3px;
+                      display: flex;
+                      gap: 6px;
+                    "
+                  >
+                    <i
+                      id="s1"
+                      style="flex: 1; background: rgba(255, 255, 255, 0.9); border-radius: 2px"
+                    ></i
+                    ><i
+                      id="s2"
+                      style="flex: 1; background: rgba(255, 255, 255, 0.35); border-radius: 2px"
+                    ></i
+                    ><i
+                      id="s3"
+                      style="flex: 1; background: rgba(255, 255, 255, 0.35); border-radius: 2px"
+                    ></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="cring"></div>
+          <svg id="cursor" viewBox="0 0 30 40">
+            <path
+              d="M3 3 L3 31 L10 24.5 L15 35.5 L20 33.2 L15 22.5 L24.5 22.5 Z"
+              fill="#111"
+              stroke="#fff"
+              stroke-width="2.2"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+      </div>
+
+      <svg id="lines" viewBox="0 0 1920 1080">
+        <path
+          id="conn"
+          fill="none"
+          stroke="#00874d"
+          stroke-width="5.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <circle id="conndot" r="7" fill="#00874d" />
+      </svg>
+
+      <!-- ===== OUTRO ===== -->
+      <div id="outro">
+        <img id="mark" src="assets/mark-compass.png" alt="" />
+        <img id="word" src="assets/wordmark.png" alt="innerExplorer" />
+        <div id="tag">Little moments of <em>calm,</em> in class and at home.</div>
+      </div>
+    </div>
+
+    <div id="ctl">
+      <button id="play">Pause</button
+      ><input id="scrub" type="range" min="0" max="73.333" step="0.0333" value="0" /><span
+        id="tlabel"
+        >0.00s</span
+      >
+    </div>
+
+    <script>
+      'use strict';
+      const DUR = 73.333;
+      const $ = (id) => document.getElementById(id);
+      const C = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+      const lerp = (a, b, u) => a + (b - a) * u;
+      function bez(x1, y1, x2, y2) {
+        return (x) => {
+          if (x <= 0) return 0;
+          if (x >= 1) return 1;
+          let t = x;
+          for (let i = 0; i < 10; i++) {
+            const cx = 3 * x1 * t * (1 - t) ** 2 + 3 * x2 * t * t * (1 - t) + t ** 3 - x;
+            const dx = 3 * x1 * (1 - t) ** 2 + 6 * (x2 - x1) * t * (1 - t) + 3 * (1 - x2) * t * t;
+            if (Math.abs(dx) < 1e-7) break;
+            t = C(t - cx / dx);
+          }
+          return 3 * y1 * t * (1 - t) ** 2 + 3 * y2 * t * t * (1 - t) + t ** 3;
+        };
+      }
+      const E = {
+        cam: bez(0.7, 0, 0.18, 1),
+        out: bez(0.16, 0.84, 0.3, 1),
+        io: bez(0.45, 0, 0.55, 1),
+        in: bez(0.55, 0, 0.9, 0.45),
+        lin: (x) => x,
+      };
+      const spring = (p, k = 6, w = 9) => {
+        p = C(p);
+        return p >= 1 ? 1 : 1 - Math.exp(-k * p) * Math.cos(w * p);
+      };
+      const seg = (t, a, b, e = E.io) => e(C((t - a) / (b - a)));
+      const win = (t, a, b, fi = 0.3, fo = 0.3) =>
+        Math.min(seg(t, a, a + fi), 1 - seg(t, b - fo, b));
+      const sp = (t, a, d = 0.7) => spring((t - a) / d);
+      function track(keys) {
+        return (t) => {
+          if (t <= keys[0][0]) return keys[0][1];
+          for (let i = 1; i < keys.length; i++) {
+            const [tb, vb, e] = keys[i];
+            if (t <= tb) {
+              const [ta, va] = keys[i - 1];
+              const u = (e || E.cam)(C((t - ta) / (tb - ta)));
+              const o = {};
+              for (const k in vb) o[k] = lerp(va[k], vb[k], u);
+              return o;
+            }
+          }
+          return keys[keys.length - 1][1];
+        };
+      }
+      const fmt = (n) => Math.round(n).toLocaleString('en-US');
+      const clock = (s) => {
+        s = Math.max(0, Math.round(s));
+        return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+      };
+      function typed(str, t, a, b) {
+        return str.slice(0, Math.floor(C((t - a) / (b - a)) * str.length + 1e-6));
+      }
+      function css(el, o) {
+        for (const k in o) el.style[k] = o[k];
+      }
+
+      /* ---------- path tools: hand-drawn loops ---------- */
+      function loopPts(ax, ay, bx, by, n, b, seed, N = 180) {
+        const pts = [],
+          L = Math.hypot(bx - ax, by - ay),
+          ux = (bx - ax) / L,
+          uy = (by - ay) / L,
+          nx = -uy,
+          ny = ux;
+        for (let i = 0; i <= N; i++) {
+          const u = i / N,
+            w = Math.pow(Math.sin(Math.PI * C(u * 1.08 - 0.04)), 0.7);
+          const th = 2 * Math.PI * n * u;
+          const along = L * u - b * w * Math.sin(th) * 1.25;
+          const off =
+            -b * w * (1 - Math.cos(th)) * 0.9 +
+            Math.sin(u * 9 + seed) * 4 +
+            Math.sin(u * 23 + seed * 2) * 1.4;
+          pts.push([ax + ux * along + nx * off, ay + uy * along + ny * off]);
+        }
+        return pts;
+      }
+      function polyD(pts) {
+        let d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+        for (let i = 1; i < pts.length; i++)
+          d += 'L' + pts[i][0].toFixed(1) + ' ' + pts[i][1].toFixed(1);
+        return d;
+      }
+      function polyLen(pts) {
+        const acc = [0];
+        for (let i = 1; i < pts.length; i++)
+          acc.push(acc[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+        return acc;
+      }
+      function pointAt(pts, acc, s) {
+        const L = acc[acc.length - 1];
+        s = C(s) * L;
+        let i = 1;
+        while (i < acc.length - 1 && acc[i] < s) i++;
+        const u = (s - acc[i - 1]) / Math.max(1e-6, acc[i] - acc[i - 1]);
+        return [lerp(pts[i - 1][0], pts[i][0], u), lerp(pts[i - 1][1], pts[i][1], u)];
+      }
+      function strokeWin(el, L, head, tail) {
+        const vis = Math.max(0.001, (head - tail) * L);
+        el.style.strokeDasharray = vis + ' ' + L * 3;
+        el.style.strokeDashoffset = -tail * L + '';
+      }
+
+      /* scribble (typing indicator) */
+      const scribPts = loopPts(4, 16, 56, 16, 3, 7, 1.3, 120),
+        scribAcc = polyLen(scribPts);
+      document.querySelector('#scrib1 path').setAttribute('d', polyD(scribPts));
+      function scribble(el, t) {
+        const L = scribAcc[scribAcc.length - 1],
+          ph = ((t % 1.5) + 1.5) % 1.5;
+        strokeWin(el, L, E.io(C(ph / 0.85)), E.io(C((ph - 0.55) / 0.85)));
+      }
+
+      /* ---------- build dynamic DOM ---------- */
+      const CODE = 'K7M2QP';
+      const cellsEl = $('cells');
+      const cells = [];
+      for (let i = 0; i < 6; i++) {
+        const c = document.createElement('div');
+        c.className = 'cell';
+        c.style.left = i * 64 + 'px';
+        c.innerHTML = '<span></span><i></i><b class="caret"></b>';
+        cellsEl.appendChild(c);
+        cells.push(c);
+      }
+
+      const DAYS = {
+        9: [
+          'ice',
+          'Still as an Iceberg',
+          'Find the quiet under the surface, and stay with it for a few breaths.',
+        ],
+        10: [
+          'heart',
+          'Start with the Heart',
+          'Compassion, forgiveness, generosity. Pick the word that fits you today.',
+        ],
+        11: [
+          'girl',
+          'Noticing Sounds',
+          'Close your eyes and count the sounds around you, near and far.',
+        ],
+        12: [
+          'boy',
+          'Belly Breathing',
+          'Hands on bellies. Feel each breath rise and fall, slow as a wave.',
+        ],
+        13: [
+          'balloon',
+          'Letting Go',
+          'Notice what you are holding on to, and let it float away like a balloon.',
+        ],
+        14: [
+          'forest',
+          'Gratitude Walk',
+          'Picture a path through the trees. Name one thing you are glad for.',
+        ],
+        15: [
+          'mount',
+          'Mountain Stretch',
+          'Stand tall like a mountain. Roots down, reach up, breathe.',
+        ],
+      };
+      const GLOW = {
+        9: [70, 140, 200],
+        10: [225, 85, 50],
+        11: [230, 175, 70],
+        12: [40, 170, 150],
+        13: [235, 120, 110],
+        14: [120, 180, 60],
+        15: [70, 120, 190],
+      };
+      const cardEls = {};
+      for (let d = 9; d <= 15; d++) {
+        const c = document.createElement('div');
+        c.className = 'card';
+        c.innerHTML = `<div class="sl">Day ${d}</div><div class="art" style="background-image:url(assets/art-${DAYS[d][0]}.jpg)"></div><div class="mins"><span>5 min</span><span>10 min</span></div>`;
+        $('cards').appendChild(c);
+        cardEls[d] = c;
+      }
+      const ROWS0 = [
+        ['balloon', 'Letting Go', 'Played in class today', true],
+        ['boy', 'Belly Breathing', 'Yesterday'],
+        ['thumb-1', 'Mountain Stretch', 'Tuesday'],
+        ['thumb-2', 'River Listening', 'Monday'],
+        ['thumb-3', 'Meadow Breathing', 'Last Friday'],
+        ['thumb-4', 'Coastal Body Scan', 'Last Thursday'],
+        ['thumb-5', 'Lakeside Breathing', 'Last Wednesday'],
+      ];
+      const rowEls = ROWS0.map(([img, tt, st, isNew]) => {
+        const r = document.createElement('div');
+        r.className = 'row';
+        const src = img.startsWith('thumb') ? `assets/${img}.jpg` : `assets/art-${img}.jpg`;
+        r.innerHTML = `<div class="th" style="background-image:url(${src})"></div><div class="tt">${tt}${isNew ? '<span class="pill">New</span>' : ''}</div><div class="st">${st}</div><div class="pl"></div><div class="sep"></div>`;
+        $('rows').appendChild(r);
+        return r;
+      });
+      const eqBars = [];
+      for (let i = 0; i < 4; i++) {
+        const b = document.createElement('i');
+        css(b, {
+          position: 'absolute',
+          left: i * 7 + 'px',
+          bottom: '0',
+          width: '4px',
+          borderRadius: '2px',
+          background: '#bffaa2',
+        });
+        $('eq').appendChild(b);
+        eqBars.push(b);
+      }
+      function dots(el, colors) {
+        const arr = [];
+        for (let i = 0; i < 27; i++) {
+          const d = document.createElement('i');
+          el.appendChild(d);
+          arr.push([
+            d,
+            colors[
+              Math.floor(((((Math.sin(i * 12.9898) * 43758.5453) % 1) + 1) % 1) * colors.length)
+            ],
+          ]);
+        }
+        return arr;
+      }
+      const dots1 = dots($('dots1'), ['#bfe6cf', '#7fcfa1', '#2fae6a', '#139a4f', '#d9efe2']);
+      const dots2 = dots($('dots2'), ['#c9daf5', '#8fb3ec', '#4f86df', '#2f6fd6', '#dfe8f7']);
+      const FAN = [
+        ['forest', -16, -96, 34],
+        ['heart', 16, 96, 34],
+        ['balloon', 0, 0, 0],
+      ];
+      const fanEls = FAN.map(([img]) => {
+        const c = document.createElement('div');
+        css(c, {
+          position: 'absolute',
+          left: '119px',
+          top: '130px',
+          width: '190px',
+          height: '240px',
+          borderRadius: '20px',
+          background: `url(assets/art-${img}.jpg) center/cover`,
+          boxShadow: '0 24px 40px -18px rgba(21,47,47,.45),0 0 0 3px #fff',
+        });
+        $('fan').appendChild(c);
+        return c;
+      });
+      const hw = [...document.querySelectorAll('#headline .w')];
+      const ew = [...document.querySelectorAll('#eh .w2')];
+      ew.forEach((w) => css(w, { display: 'inline-block' }));
+
+      /* ---------- choreography ---------- */
+      // Phone rig (stage coords, center).  CLOSE = request focus, TWO = both endpoints, BACK = recessed (depth of field).
+      const PH = {
+        CLOSE: { x: 960, y: 697, s: 1.42, b: 0, o: 1 },
+        CLOSE2: { x: 960, y: 712, s: 1.46, b: 0, o: 1 },
+        TWO: { x: 560, y: 640, s: 0.9, b: 0, o: 1 },
+        BACK: { x: 250, y: 560, s: 0.5, b: 7, o: 0.9 },
+        FAR: { x: 140, y: 560, s: 0.4, b: 12, o: 0.6 },
+      };
+      const phoneT = track([
+        [0, PH.CLOSE],
+        [5.8, PH.CLOSE],
+        [10.9, PH.CLOSE2, E.lin],
+        [12.5, PH.TWO],
+        [14.8, PH.BACK],
+        [19.4, PH.BACK],
+        [20.8, PH.FAR],
+        [24.0, PH.FAR],
+        [25.3, PH.TWO],
+        [27.3, PH.CLOSE],
+        [32.9, PH.CLOSE2, E.lin],
+        [34.3, PH.TWO],
+        [35.9, PH.BACK],
+        [36.4, PH.BACK],
+        [37.6, PH.FAR],
+        [41.8, PH.FAR],
+        [43.0, PH.TWO],
+        [44.8, PH.CLOSE],
+        [51.9, PH.CLOSE2, E.lin],
+        [53.3, PH.TWO],
+        [54.9, PH.BACK],
+        [57.0, PH.BACK],
+        [58.2, PH.FAR],
+        [63.6, PH.FAR],
+        [64.9, PH.TWO],
+        [66.8, PH.CLOSE],
+        [69.0, PH.CLOSE2, E.lin],
+      ]);
+      // Laptop rig. FOCUS = execution focus; ZOOM keys are computed to land a platform point at a stage point.
+      const LW = 1520,
+        LH = 960;
+      function focus(px, py, s, fx = 1080, fy = 560) {
+        const rx = px + 100,
+          ry = py + 112;
+        return { x: fx - (rx - LW / 2) * s, y: fy - (ry - LH / 2) * s, s, b: 0, o: 1 };
+      }
+      const LT = {
+        OFF: { x: 1980, y: 560, s: 0.56, b: 16, o: 0 },
+        TWO: { x: 1440, y: 560, s: 0.62, b: 0, o: 1 },
+        FOCUS: { x: 1185, y: 556, s: 1.02, b: 0, o: 1 },
+        FOCUS2: { x: 1175, y: 552, s: 1.06, b: 0, o: 1 },
+      };
+      const Z_CARD = focus(660, 420, 1.3, 1060, 520),
+        Z_CARD2 = focus(660, 430, 1.36, 1060, 520);
+      const Z_MODAL = focus(660, 400, 1.24, 1060, 540),
+        Z_MODAL2 = focus(640, 420, 1.29, 1060, 540);
+      const Z_DOTS = focus(560, 640, 1.62, 1000, 560),
+        Z_INS = focus(1000, 610, 1.5, 1060, 560);
+      const lapT = track([
+        [0, LT.OFF],
+        [11.2, LT.OFF],
+        [12.8, LT.TWO],
+        [14.8, LT.FOCUS],
+        [19.4, LT.FOCUS2, E.lin],
+        [20.8, Z_CARD],
+        [24.0, Z_CARD2, E.lin],
+        [25.3, LT.TWO],
+        [27.3, LT.OFF],
+        [33.0, LT.OFF],
+        [34.3, LT.TWO],
+        [35.9, LT.FOCUS],
+        [36.4, LT.FOCUS, E.lin],
+        [37.6, Z_MODAL],
+        [41.8, Z_MODAL2, E.lin],
+        [43.0, LT.TWO],
+        [44.8, LT.OFF],
+        [52.0, LT.OFF],
+        [53.3, LT.TWO],
+        [54.9, LT.FOCUS],
+        [57.0, LT.FOCUS2, E.lin],
+        [58.2, Z_DOTS],
+        [60.2, Z_DOTS, E.lin],
+        [61.4, Z_INS],
+        [63.6, Z_INS, E.lin],
+        [64.9, LT.TWO],
+        [66.8, LT.OFF],
+      ]);
+      // Connectors: [from, start, headEnd, tailStart, tailEnd]
+      const LINES = [
+        ['p', 11.9, 13.1, 13.5, 14.5],
+        ['l', 24.5, 25.6, 26.0, 26.9],
+        ['p', 33.3, 34.4, 34.8, 35.7],
+        ['l', 42.1, 43.2, 43.6, 44.5],
+        ['p', 52.3, 53.4, 53.8, 54.7],
+        ['l', 63.9, 65.0, 65.4, 66.3],
+      ];
+      // Cursor in platform coords
+      const curT = track([
+        [0, { x: 1150, y: 760, o: 0 }],
+        [15.6, { x: 1150, y: 760, o: 0 }],
+        [15.9, { x: 1120, y: 700, o: 1 }, E.out],
+        [16.55, { x: 1012, y: 612, o: 1 }],
+        [17.6, { x: 1012, y: 612, o: 1 }],
+        [18.25, { x: 668, y: 520, o: 1 }],
+        [18.9, { x: 668, y: 520, o: 1 }],
+        [19.4, { x: 690, y: 560, o: 0 }],
+        [37.0, { x: 900, y: 600, o: 0 }],
+        [37.3, { x: 860, y: 560, o: 1 }, E.out],
+        [37.85, { x: 664, y: 286, o: 1 }],
+        [38.0, { x: 664, y: 286, o: 1 }],
+        [38.8, { x: 774, y: 286, o: 1 }, E.io],
+        [39.0, { x: 774, y: 286, o: 1 }],
+        [39.4, { x: 520, y: 548, o: 1 }],
+        [40.55, { x: 520, y: 548, o: 1 }],
+        [40.95, { x: 670, y: 642, o: 1 }],
+        [41.5, { x: 670, y: 642, o: 1 }],
+        [41.8, { x: 690, y: 660, o: 0 }],
+      ]);
+      const CLICKS = [16.7, 18.4, 37.95, 39.45, 41.05];
+      const PTAPS = [
+        [9.15, 214, 654],
+        [45.2, 387, 216],
+      ];
+
+      /* ---------- render ---------- */
+      const st = { phone: $('phone'), lap: $('laptop') };
+      function rig(el, v, w, h) {
+        el.style.transform = `translate(${v.x - w / 2}px,${v.y - h / 2}px) scale(${v.s})`;
+        el.style.filter = v.b > 0.2 ? `blur(${v.b.toFixed(2)}px)` : 'none';
+        el.style.opacity = v.o;
+      }
+
+      function renderAt(t) {
+        t = C(t, 0, DUR);
+
+        /* ---- intro: icon, headline, morph into phone ---- */
+        const iconIn = sp(t, 0.25, 0.8),
+          m = seg(t, 4.3, 5.8, E.cam);
+        const out = seg(t, 69.0, 70.3, E.cam);
+        const mo = $('morph');
+        const big = PH.CLOSE2,
+          pw = 460 * big.s,
+          ph = 940 * big.s;
+        let mg = null;
+        if (t < 5.85 || t > 68.99) {
+          const u = t < 6 ? m : 1 - out;
+          const cx = t < 6 ? lerp(960, 960, u) : lerp(960, big.x, u),
+            cy = t < 6 ? lerp(410, PH.CLOSE.y, u) : lerp(410, big.y, u);
+          const S0 = t < 6 ? 72 * iconIn : 72;
+          const ww = lerp(S0, t < 6 ? 460 * PH.CLOSE.s : pw, u),
+            hh = lerp(S0, t < 6 ? 940 * PH.CLOSE.s : ph, u);
+          const r = lerp(18, 72 * (t < 6 ? PH.CLOSE.s : big.s), u);
+          mg = { x: cx, y: cy, s: ww / 460, u };
+          css(mo, {
+            display: 'block',
+            left: cx - ww / 2 + 'px',
+            top: cy - hh / 2 + 'px',
+            width: ww + 'px',
+            height: hh + 'px',
+            borderRadius: r + 'px',
+            borderWidth: lerp(2, 0, C(u * 3)) + 'px',
+            background: `rgba(255,255,255,${C(u * 2.5)})`,
+            boxShadow: `0 ${60 * u}px ${110 * u}px -30px rgba(21,47,47,${0.28 * u})`,
+          });
+          let mop = t < 6 ? (t < 0.25 ? 0 : 1) : t > 70.4 ? 1 - seg(t, 70.4, 70.9) : 1;
+          if (t < 6) mop *= 1 - seg(t, 5.05, 5.6);
+          else mop *= seg(t, 69.25, 69.75);
+          mo.style.opacity = mop;
+          $('micon').style.opacity = 1 - C(u * 4);
+          $('micon').style.transform =
+            `rotate(${t < 6 ? (1 - iconIn) * -60 + Math.sin(t * 2) * 4 : 0}deg)`;
+        } else mo.style.display = 'none';
+        hw.forEach((w, i) => {
+          const a = 0.9 + i * 0.16,
+            p = seg(t, a, a + 0.9, E.out),
+            q = seg(t, 3.9 + i * 0.03, 4.5 + i * 0.03, E.in);
+          css(w, {
+            opacity: p * (1 - q),
+            transform: `translateY(${(1 - p) * 34 - q * 40}px)`,
+            filter: `blur(${(1 - p) * 10 + q * 12}px)`,
+          });
+        });
+        $('headline').style.display = t < 4.9 ? 'block' : 'none';
+
+        /* ---- rigs ---- */
+        let pv = phoneT(t);
+        // the phone rides the morph geometry and dissolves in/out of it
+        if (t < 5.85)
+          pv =
+            mg && t > 4.3
+              ? { x: mg.x, y: mg.y, s: mg.s, b: 0, o: seg(t, 4.95, 5.6) }
+              : { ...pv, o: 0 };
+        if (t > 69.0)
+          pv = mg
+            ? { x: mg.x, y: mg.y, s: mg.s, b: 0, o: 1 - seg(t, 69.2, 69.7) }
+            : { ...pv, o: 0 };
+        rig(st.phone, pv, 460, 940);
+        const lv = lapT(t);
+        rig(st.lap, lv, LW, LH);
+        st.lap.style.display = lv.o < 0.005 ? 'none' : 'block';
+
+        /* ---- connector ---- */
+        const conn = $('conn'),
+          dot = $('conndot');
+        let lineOn = false;
+        for (let i = 0; i < LINES.length; i++) {
+          const [from, a, he, ta, te] = LINES[i];
+          if (t < a || t > te) continue;
+          lineOn = true;
+          const pR = pv.x + 230 * pv.s + 26,
+            lL = lv.x - (LW / 2) * lv.s - 30,
+            y = 560;
+          const A = from === 'p' ? [pR, y] : [lL, y],
+            B = from === 'p' ? [lL, y] : [pR, y];
+          const pts = loopPts(A[0], A[1], B[0], B[1], 2, 34, i * 1.7 + 0.4),
+            acc = polyLen(pts),
+            L = acc[acc.length - 1];
+          conn.setAttribute('d', polyD(pts));
+          const head = seg(t, a, he, bez(0.5, 0, 0.3, 1)),
+            tail = seg(t, ta, te, bez(0.6, 0, 0.4, 1));
+          strokeWin(conn, L, head, tail);
+          const hp = pointAt(pts, acc, head);
+          dot.setAttribute('cx', hp[0]);
+          dot.setAttribute('cy', hp[1]);
+          dot.setAttribute('r', (6.5 * (1 - tail) * C((t - a) * 6)).toFixed(2));
+          conn.style.opacity = 1;
+        }
+        if (!lineOn) {
+          conn.style.opacity = 0;
+          dot.setAttribute('r', 0);
+        }
+
+        renderPhone(t);
+        renderDesk(t);
+
+        /* ---- outro ---- */
+        const mk = $('mark'),
+          mp = sp(t, 70.1, 1.1),
+          rot = t > 70.1 ? -70 * Math.exp(-3.2 * (t - 70.1)) * Math.cos(6.5 * (t - 70.1)) : -70;
+        const slide = seg(t, 70.75, 71.75, E.cam);
+        css(mk, {
+          opacity: C((t - 70.1) * 5),
+          transform: `translateX(${lerp(0, -260, slide)}px) scale(${mp}) rotate(${rot}deg)`,
+        });
+        const wd = $('word');
+        css(wd, {
+          opacity: seg(t, 70.95, 71.6),
+          transform: `translateX(${lerp(60, 0, slide)}px)`,
+          clipPath: `inset(0 ${100 - 100 * seg(t, 70.9, 71.9, E.out)}% 0 0)`,
+        });
+        const tg = $('tag');
+        css(tg, {
+          opacity: seg(t, 71.5, 72.3),
+          transform: `translateY(${(1 - seg(t, 71.5, 72.3, E.out)) * 20}px)`,
+          filter: `blur(${(1 - seg(t, 71.5, 72.3)) * 6}px)`,
+        });
+        $('outro').style.display = t > 70 ? 'block' : 'none';
+      }
+
+      function renderPhone(t) {
+        /* screen visibility windows */
+        const A = t < 28.4 ? 1 - seg(t, 27.45, 27.75) : 0;
+        const B = t > 27.6 && t < 30 ? seg(t, 27.65, 28.05) : 0;
+        const cUp = sp(t, 29.0, 0.85),
+          Cv = t > 28.9 && t < 47.5 ? 1 : 0;
+        const Dx = t > 45.4 && t < 67 ? 1 - sp(t, 45.5, 0.8) : 1,
+          Dv = t > 45.4 && t < 66.6 ? 1 : 0;
+        const Ev = t > 65.4 ? seg(t, 65.5, 66.1) : 0;
+        css($('sA'), { opacity: A, display: A > 0 ? 'block' : 'none' });
+        css($('sB'), {
+          opacity: B * (1 - seg(t, 29.2, 29.8)),
+          display: B > 0 ? 'block' : 'none',
+          transform: `translateY(${(1 - seg(t, 27.65, 28.3, E.out)) * 18}px)`,
+        });
+        css($('sC'), { display: Cv ? 'block' : 'none', opacity: t < 29 ? 0 : 1 });
+        $('sheet').style.transform = `translateY(${(1 - cUp) * 860}px)`;
+        css($('sD'), { display: Dv ? 'block' : 'none', transform: `translateX(${Dx * 428}px)` });
+        css($('sE'), { display: Ev > 0 ? 'block' : 'none', opacity: Ev });
+        const dark = Dv && Dx < 0.5;
+        $('sbar').style.color = dark ? '#fff' : '#111';
+        $('ptm').textContent =
+          t < 26 ? '8:58' : t < 28.5 ? '9:06' : t < 45 ? '9:14' : t < 65 ? '6:42' : '6:51';
+
+        /* A: code entry */
+        const times = [6.5, 6.85, 7.2, 7.6, 7.95, 8.3];
+        cells.forEach((c, i) => {
+          const on = t >= times[i],
+            p = sp(t, times[i], 0.45);
+          const ch = c.querySelector('span');
+          ch.textContent = on ? CODE[i] : '';
+          ch.style.display = 'inline-block';
+          ch.style.transform = `translateY(${(1 - p) * 10}px) scale(${0.6 + 0.4 * p})`;
+          ch.style.opacity = on ? C(p * 1.5) : 0;
+          const ok = seg(t, 10.2 + i * 0.06, 10.5 + i * 0.06);
+          c.querySelector('i').style.background = on
+            ? ok > 0.5
+              ? '#02a451'
+              : '#00874d'
+            : '#dfddd6';
+          const active = (i === 0 && t < times[0]) || (i > 0 && t >= times[i - 1] && t < times[i]);
+          c.querySelector('.caret').style.opacity =
+            active && t > 5.9 && Math.floor(t * 2.4) % 2 === 0 ? 1 : 0;
+        });
+        const press = t > 9.15 && t < 9.6 ? Math.sin(C((t - 9.15) / 0.45) * Math.PI) : 0;
+        const btn = $('btnA');
+        btn.style.transform = `scale(${1 - 0.04 * press})`;
+        btn.style.opacity = 1 - 0.35 * seg(t, 9.4, 9.8);
+        btn.textContent = t > 9.4 ? 'Connecting…' : 'Connect';
+        const b1 = sp(t, 9.7, 0.7),
+          b2 = sp(t, 10.35, 0.7);
+        css($('bub1'), {
+          opacity: C((t - 9.7) * 5),
+          transform: `translateY(${(1 - b1) * 24}px) scale(${0.85 + 0.15 * b1})`,
+        });
+        css($('bub2'), {
+          opacity: C((t - 10.35) * 5),
+          transform: `translateY(${(1 - b2) * 24}px) scale(${0.85 + 0.15 * b2})`,
+        });
+        scribble(document.querySelector('#scrib1 path'), t - 10.35);
+
+        /* notification banner: drops in, then lands in the "lock screen" card */
+        const bn = $('banner');
+        if (t > 26.4 && t < 29.9) {
+          const drop = sp(t, 26.5, 0.8),
+            land = seg(t, 27.6, 28.5, E.cam);
+          const y = lerp(lerp(-120, 14, drop), 302, land);
+          css(bn, {
+            display: 'block',
+            top: y + 'px',
+            opacity: B > 0 ? 1 - seg(t, 29.2, 29.8) : 1,
+            transform: `scale(${lerp(1, 0.985, land)})`,
+          });
+        } else bn.style.display = 'none';
+
+        /* C: Tune In sheet with live card */
+        const liveIn = sp(t, 30.1, 0.8),
+          liveOut = seg(t, 43.6, 44.3, E.cam);
+        const elapsed = C(240 + (t - 30.1) * 10, 0, 300);
+        const live = $('live');
+        css(live, {
+          opacity: C((t - 30.1) * 4) * (1 - liveOut),
+          transform: `translateY(${(1 - liveIn) * 30}px) scale(${(0.92 + 0.08 * liveIn) * (1 - 0.1 * liveOut)})`,
+          height: lerp(156, 0, liveOut) + 'px',
+        });
+        $('lfill').style.width = (elapsed / 300) * 340 + 'px';
+        $('lt0').textContent = clock(elapsed);
+        $('lt1').textContent = '-' + clock(300 - elapsed);
+        eqBars.forEach((b, i) => {
+          const playing = elapsed < 300;
+          b.style.height =
+            (playing ? 6 + 16 * Math.abs(Math.sin(t * (5 + i * 1.7) + i * 1.3)) : 4) + 'px';
+        });
+        const newRow = sp(t, 44.0, 0.8),
+          nr = C(newRow);
+        const base = t < 30.1 ? 92 : lerp(262 * liveIn + 92 * (1 - liveIn), 92, liveOut);
+        const earlTop = base + 106 * nr;
+        css($('today'), { top: base + 'px', opacity: C((t - 44.0) * 4) });
+        $('earl').style.top = earlTop + 'px';
+        rowEls.forEach((r, i) => {
+          if (i === 0) {
+            css(r, {
+              top: base + 34 + 'px',
+              opacity: C((t - 44.1) * 4),
+              transform: `translateX(${(1 - newRow) * -30}px) scale(${0.94 + 0.06 * newRow})`,
+            });
+            return;
+          }
+          css(r, { top: earlTop + 34 + 64 * (i - 1) + 'px', opacity: 1, transform: 'none' });
+        });
+        const tapRow = t > 45.1 && t < 45.6 ? Math.sin(C((t - 45.1) / 0.5) * Math.PI) : 0;
+        rowEls[0].style.background = `rgba(0,135,77,${0.07 * tapRow})`;
+        rowEls[0].style.borderRadius = '12px';
+
+        /* D: player */
+        const de = 99 + Math.max(0, t - 46.2);
+        $('dfill').style.width = (de / 300) * 360 + 'px';
+        $('dknob').style.left = (de / 300) * 360 + 'px';
+        $('dt0').textContent = clock(de);
+        $('dt1').textContent = '-' + clock(300 - de);
+        const hp = sp(t, 49.4, 0.6);
+        $('hpath').setAttribute('fill', t > 49.4 ? '#fff' : 'none');
+        $('heart').style.transform = `scale(${t > 49.4 ? 0.8 + 0.2 * hp : 1})`;
+        $('dart').style.transform = `scale(${1 + 0.012 * Math.sin(t * 1.25)})`;
+
+        /* E: welcome fan */
+        FAN.forEach(([, r, x, yy], i) => {
+          const p = sp(t, 65.7 + i * 0.06, 1.0);
+          css(fanEls[i], {
+            transform: `translate(${x * p}px,${yy * p}px) rotate(${r * p}deg) scale(${i === 2 ? 1.06 : 0.9})`,
+            opacity: C((t - 65.6) * 4),
+          });
+        });
+        ew.forEach((w, i) => {
+          const p = seg(t, 66.1 + i * 0.12, 66.9 + i * 0.12, E.out);
+          css(w, {
+            opacity: p,
+            transform: `translateY(${(1 - p) * 24}px)`,
+            filter: `blur(${(1 - p) * 8}px)`,
+          });
+        });
+        $('ebar').style.transform = `scaleX(${seg(t, 66.6, 67.4, E.out)})`;
+        $('ebar').style.transformOrigin = '0 0';
+        ['ep', 'eb1', 'eb2'].forEach((id, i) => {
+          const p = seg(t, 66.8 + i * 0.12, 67.5 + i * 0.12, E.out);
+          css($(id), { opacity: p, transform: `translateY(${(1 - p) * 16}px)` });
+        });
+
+        /* taps */
+        const rp = $('prip');
+        let shown = false;
+        for (const [tt, x, yy] of PTAPS)
+          if (t > tt && t < tt + 0.6) {
+            const u = (t - tt) / 0.6;
+            css(rp, {
+              left: x + 'px',
+              top: yy + 'px',
+              opacity: (1 - u) * 0.9,
+              transform: `scale(${0.4 + u * 1.4})`,
+            });
+            shown = true;
+          }
+        if (!shown) rp.style.opacity = 0;
+      }
+
+      function renderDesk(t) {
+        const p3 = t > 46;
+        $('p1').style.display = p3 ? 'none' : 'block';
+        $('p3').style.display = p3 ? 'block' : 'none';
+        $('clock').textContent = t < 30 ? 'Tue 9:02 AM' : t < 46 ? 'Wed 9:13 AM' : 'Fri 3:30 PM';
+
+        /* cursor */
+        const cv = curT(t),
+          cur = $('cursor');
+        let pressing = 0;
+        for (const c of CLICKS)
+          if (t > c - 0.08 && t < c + 0.22) pressing = Math.sin(C((t - c + 0.08) / 0.3) * Math.PI);
+        if (t > 37.95 && t < 38.85) pressing = 1;
+        css(cur, {
+          transform: `translate(${cv.x + 60}px,${cv.y + 92}px) scale(${1 - 0.14 * pressing})`,
+          opacity: cv.o,
+        });
+        const cr = $('cring');
+        let rs = false;
+        for (const c of CLICKS)
+          if (t > c && t < c + 0.55) {
+            const u = (t - c) / 0.55;
+            css(cr, {
+              left: cv.x + 63 + 'px',
+              top: cv.y + 95 + 'px',
+              opacity: (1 - u) * 0.9 * cv.o,
+              transform: `scale(${0.3 + u})`,
+            });
+            rs = true;
+          }
+        if (!rs) cr.style.opacity = 0;
+
+        if (!p3) {
+          /* carousel index */
+          let idx = 11 + seg(t, 16.7, 17.6, bez(0.3, 0, 0.1, 1));
+          if (t > 28) idx = 13;
+          const playing =
+            t > 18.4 && t < 28
+              ? seg(t, 18.4, 19.2, E.cam)
+              : t > 28
+                ? 1 - seg(t, 36.0, 36.6) * 0
+                : 0;
+          const r1 = t > 28;
+          const ringOn = t > 18.4 && t < 28 ? seg(t, 18.5, 19.4) : r1 ? 1 - seg(t, 35.9, 36.5) : 0;
+          for (let d = 9; d <= 15; d++) {
+            const dd = d - idx,
+              ad = Math.abs(dd),
+              sg = Math.sign(dd);
+            const x = sg * (ad <= 1 ? 360 * ad : 360 + 250 * (ad - 1));
+            const yy = 30 * Math.min(ad, 1.6);
+            const rot = sg * 13 * Math.min(ad, 1.5);
+            const sc =
+              (1 - 0.22 * Math.min(ad, 1.3)) *
+              (ad < 0.5
+                ? 1 +
+                  0.05 * playing -
+                  0.03 * (t > 18.3 && t < 18.6 ? Math.sin(((t - 18.3) / 0.3) * Math.PI) : 0)
+                : 1);
+            let op = ad < 2.3 ? 1 : C(1 - (ad - 2.3) / 0.5);
+            if (ad > 0.5) op *= 1 - playing;
+            const c = cardEls[d];
+            css(c, {
+              transform: `translate(${660 - 135 + x}px,${215 + yy}px) rotate(${rot}deg) scale(${sc})`,
+              opacity: op,
+              zIndex: 100 - Math.round(ad * 10),
+            });
+            c.querySelector('.sl').style.opacity = C(ad * 2.2 - 0.3);
+            c.querySelector('.mins').style.opacity = ad < 0.5 ? 1 - playing : 1;
+          }
+          const near = Math.round(idx),
+            lo = Math.floor(idx),
+            fr = idx - lo;
+          const g0 = GLOW[lo],
+            g1 = GLOW[Math.min(15, lo + 1)],
+            g = g0.map((v, i) => Math.round(lerp(v, g1[i], fr)));
+          const pulse = 0.5 + 0.5 * Math.sin(((t - 18.6) * Math.PI * 2) / 5 - Math.PI / 2);
+          $('p1glow').style.background =
+            `radial-gradient(520px 620px at 50% 46%,rgba(${g},${0.55 + 0.2 * ringOn * pulse}),rgba(${g},0) 70%),radial-gradient(900px 500px at 50% 100%,rgba(${g},.25),transparent),linear-gradient(180deg,#0b1424,#16243b 60%,#0d1626)`;
+          $('bd0').textContent = 'Day ' + near;
+          $('bigday').style.opacity = 1 - Math.sin(fr * Math.PI) * 0.9;
+          [0, 1].forEach((k) => {
+            const d = lo + k,
+              w = k ? fr : 1 - fr;
+            $('pt' + k).textContent = DAYS[d] ? DAYS[d][1] : '';
+            $('pd' + k).textContent = DAYS[d] ? DAYS[d][2] : '';
+            css($('pt' + k), {
+              opacity: w,
+              transform: `translateX(${(k ? 1 - fr : -fr) * 40}px) translateY(${playing * 28}px)`,
+            });
+            css($('pd' + k), {
+              opacity: w * (1 - playing),
+              transform: `translateX(${(k ? 1 - fr : -fr) * 40}px)`,
+            });
+          });
+          ['arL', 'arR'].forEach((id) => ($(id).style.opacity = 1 - playing));
+          $('arR').style.background =
+            `rgba(255,255,255,${0.1 + 0.2 * (t > 16.6 && t < 17 ? 1 : 0)})`;
+          /* player + breathing */
+          const pl = $('player');
+          css(pl, { opacity: playing, transform: `translateY(${(1 - playing) * 20}px)` });
+          const el = r1 ? C(271 + (t - 33.0) * 9.4, 0, 300) : Math.max(0, t - 18.6);
+          $('pfill').style.width = (el / 300) * 234 + 'px';
+          $('ptime').textContent = clock(el) + ' / 5:00';
+          css($('nowchip'), {
+            opacity: playing * (r1 ? 1 - seg(t, 36.0, 36.4) : 1),
+            transform: `translateY(${(1 - playing) * -10}px)`,
+          });
+          $('bigday').style.transform = `translateY(${playing * 18}px)`;
+          const breathPh = (((t - 18.6) % 5) + 5) % 5;
+          $('breath').textContent = breathPh < 2.5 ? 'Breathe in…' : 'Breathe out…';
+          $('breath').style.opacity =
+            playing * (r1 ? 0 : 1) * (1 - Math.abs(Math.cos((breathPh / 2.5) * Math.PI)) ** 6);
+          [
+            ['ring1', 0],
+            ['ring2', 0.5],
+          ].forEach(([id, off]) => {
+            const pp = 0.5 + 0.5 * Math.sin(((t - 18.6) * Math.PI * 2) / 5 - Math.PI / 2 - off);
+            const sz = 400 + 130 * pp + off * 60;
+            css($(id), {
+              left: 660 - sz / 2 + 'px',
+              top: 385 - sz / 2 + 'px',
+              width: sz + 'px',
+              height: sz + 'px',
+              opacity: ringOn * (off ? 0.45 : 0.8) * (0.6 + 0.4 * pp),
+            });
+          });
+          /* toast */
+          const tin = sp(t, 14.5, 0.8),
+            tout = seg(t, 17.8, 18.3, E.in);
+          css($('toast'), {
+            opacity: C((t - 14.5) * 4) * (1 - tout),
+            transform: `translateX(${(1 - tin) * 60 + tout * 60}px)`,
+          });
+          $('famcnt').textContent = (t > 15.1 ? 19 : 18) + ' families';
+          $('famcnt').style.transform =
+            `scale(${t > 15.1 ? 1 + 0.25 * Math.max(0, 1 - (t - 15.1) * 3) : 1})`;
+          /* reflection modal */
+          const mIn = sp(t, 36.4, 0.9),
+            mOut = seg(t, 41.6, 42.1, E.in),
+            mv = t > 36.3 && t < 42.2;
+          css($('scrim'), {
+            display: mv ? 'block' : 'none',
+            opacity: seg(t, 36.3, 36.9) * (1 - mOut),
+          });
+          css($('modal'), {
+            display: mv ? 'block' : 'none',
+            opacity: C((t - 36.4) * 4) * (1 - mOut),
+            transform: `translateY(${(1 - mIn) * 60 + mOut * 30}px) scale(${0.94 + 0.06 * mIn})`,
+          });
+          const v = lerp(0.5, 0.7, seg(t, 38.0, 38.8, E.io));
+          $('knob').style.left = 44 + 552 * v + 'px';
+          const calm = seg(v, 0.56, 0.64);
+          css($('sw0'), { opacity: 1 - calm, transform: `translateY(${-calm * 14}px)` });
+          css($('sw1'), { opacity: calm, transform: `translateY(${(1 - calm) * 14}px)` });
+          const w0 = $('sw0').offsetWidth,
+            w1 = $('sw1').offsetWidth;
+          css($('ss0'), { left: w0 + 14 + 'px', opacity: 1 - calm });
+          css($('ss1'), { left: w1 + 14 + 'px', opacity: calm });
+          $('lbSteady').style.color = calm < 0.5 ? '#006e51' : '#31373e';
+          $('lbSteady').style.fontWeight = calm < 0.5 ? 700 : 500;
+          $('lbCalm').style.color = calm >= 0.5 ? '#006e51' : '#31373e';
+          $('lbCalm').style.fontWeight = calm >= 0.5 ? 700 : 500;
+          const note = 'Shoulders dropped. They asked to do it again tomorrow.';
+          const tx = typed(note, t, 39.6, 40.5);
+          $('ta').innerHTML = tx
+            ? tx +
+              (Math.floor(t * 2.4) % 2 === 0 && t < 40.9
+                ? '<span style="color:#00874d">|</span>'
+                : '')
+            : '<span class="ph">A sentence is plenty…</span>';
+          const sbm = $('submit');
+          sbm.textContent = t > 41.1 ? '✓ Saved' : 'Submit';
+          sbm.style.transform = `scale(${t > 41.0 && t < 41.3 ? 1 - 0.03 * Math.sin(((t - 41) / 0.3) * Math.PI) : 1})`;
+        } else {
+          /* analytics overview: build, count, batch-fill */
+          ['c1', 'c2', 'c3', 'c4', 'c5', 'insight'].forEach((id, i) => {
+            const p = sp(t, 53.6 + i * 0.12, 0.9);
+            css($(id), {
+              opacity: C((t - 53.6 - i * 0.12) * 4),
+              transform: `translateY(${(1 - p) * 40}px)`,
+            });
+          });
+          const ot = seg(t, 53.4, 54.2, E.out);
+          css($('ovt'), { opacity: ot, transform: `translateY(${(1 - ot) * 16}px)` });
+          $('ovd').style.opacity = ot;
+          const gp = seg(t, 54.4, 56.2, E.cam);
+          [
+            ['b1', 412],
+            ['b2', 368],
+            ['b3', 341],
+          ].forEach(([id, v], i) => {
+            const p = seg(t, 54.4 + i * 0.18, 56.0 + i * 0.18, E.cam);
+            $(id).style.height = ((p * v) / 412) * 150 + 'px';
+            $('v' + (i + 1)).style.opacity = C(p * 3 - 2);
+          });
+          $('u1').textContent = fmt(412 * gp);
+          $('u2').textContent = fmt(368 * gp);
+          $('u3').textContent = fmt(341 * gp);
+          const mm = seg(t, 54.8, 57.6, E.cam);
+          $('mm').textContent = fmt(12480 * mm);
+          $('mt').textContent = fmt(9860 * mm) + ' min';
+          $('ma').textContent = fmt(2620 * mm) + ' min';
+          $('mmchip').style.opacity = seg(t, 57.2, 57.6);
+          $('d1').style.width =
+            Math.round((308 * 0.94 * seg(t, 55.0, 57.4, E.cam)) / 12) * 12 + 'px';
+          $('d2').style.width =
+            Math.round((308 * 0.62 * seg(t, 55.2, 57.4, E.cam)) / 12) * 12 + 'px';
+          const ret = $('ret'),
+            rl = 230;
+          strokeWin(ret, rl, seg(t, 55.4, 57.2, E.cam), 0);
+          $('ps').textContent = fmt(1284 * seg(t, 57.6, 60.0, E.cam));
+          $('ae').textContent = fmt(86 * seg(t, 57.8, 60.0, E.cam));
+          [
+            [dots1, 57.7],
+            [dots2, 58.3],
+          ].forEach(([arr, a]) =>
+            arr.forEach(([d, c], i) => {
+              const col = i % 9,
+                row = Math.floor(i / 9),
+                tt = a + (col * 0.12 + row * 0.07);
+              const p = sp(t, tt, 0.5);
+              d.style.background = t > tt ? c : '#eef0ee';
+              d.style.transform = `scale(${t > tt ? 0.5 + 0.5 * p : 1})`;
+            }),
+          );
+          const ip = seg(t, 60.6, 61.8, E.cam);
+          $('ins').textContent = Math.round(43 * ip) + '%';
+          $('s2').style.background = `rgba(255,255,255,${0.35 + 0.55 * seg(t, 61.2, 61.6)})`;
+          $('s3').style.background = `rgba(255,255,255,${0.35 + 0.55 * seg(t, 61.8, 62.2)})`;
+        }
+      }
+
+      /* ---------- playback ---------- */
+      window.renderAt = renderAt;
+      window.DURATION = DUR;
+      const isRender = new URLSearchParams(location.search).has('render');
+      function fit() {
+        const s = isRender ? 1 : Math.min(innerWidth / 1920, innerHeight / 1080);
+        const stg = $('stage');
+        stg.style.transform = `scale(${s})`;
+        stg.style.left = (innerWidth - 1920 * s) / 2 + 'px';
+        stg.style.top = (innerHeight - 1080 * s) / 2 + 'px';
+      }
+      addEventListener('resize', fit);
+      fit();
+      if (isRender) document.body.classList.add('render');
+      let playing = !isRender,
+        t0 = null,
+        cur = Number(new URLSearchParams(location.search).get('t')) || 0;
+      const scrub = $('scrub'),
+        lab = $('tlabel'),
+        pbtn = $('play');
+      function frame(now) {
+        if (playing) {
+          if (t0 === null) t0 = now - cur * 1000;
+          cur = (now - t0) / 1000;
+          if (cur > DUR) {
+            cur = 0;
+            t0 = now;
+          }
+          renderAt(cur);
+          scrub.value = cur;
+          lab.textContent = cur.toFixed(2) + 's';
+        }
+        requestAnimationFrame(frame);
+      }
+      pbtn.onclick = () => {
+        playing = !playing;
+        t0 = null;
+        pbtn.textContent = playing ? 'Pause' : 'Play';
+      };
+      scrub.oninput = () => {
+        playing = false;
+        pbtn.textContent = 'Play';
+        cur = +scrub.value;
+        renderAt(cur);
+        lab.textContent = cur.toFixed(2) + 's';
+      };
+      window.ready = Promise.all([
+        document.fonts.ready,
+        ...[...document.images].map((i) => i.decode().catch(() => {})),
+      ]).then(() => {
+        renderAt(cur);
+      });
+      if (!isRender) requestAnimationFrame(frame);
+    </script>
+  </body>
+</html>
