@@ -308,7 +308,8 @@ const news = defineCollection({
       heroImagePosition: z.string().optional(),
       /** The "Key takeaways" panel above the body: a check list with bold lead-ins. The
        *  template sets the label unless a post names its own (`takeawaysTitle`, "The Quick
-       *  Read"), and `takeawaysLead` puts a short paragraph above the list. */
+       *  Read"), and `takeawaysLead` puts a short paragraph above the list (or stands alone,
+       *  as the panel's only content, in a post without `takeaways`). */
       takeaways: z
         .array(z.object({ lead: z.string(), text: z.string() }))
         .min(1)
